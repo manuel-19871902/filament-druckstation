@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Filament-Druckstation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#5d5d5d,#a9a9a9);--acc:#ff4f12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:24px max(5vw,16px)}
+h1{font-size:32px;margin:0 0 8px}p{color:var(--mut)}
+button,select{font:inherit;font-weight:600;min-height:48px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}button:disabled{opacity:.45}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.prev{display:flex;flex-wrap:wrap;gap:16px}.prev figure{margin:0;background:#fff;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);line-height:0;width:300px;max-width:100%}.prev svg{width:100%;height:auto}
+#msg{font-weight:600;color:var(--ink)}
+</style></head><body>
+<h1>Filament-Druckstation</h1>
+<p>Druckt Etiketten aus dem Filamentlager per Bluetooth auf einen Niimbot B1. Funktioniert in Chrome oder Edge am Computer und auf Android.</p>
+<div class="row"><label>Dichte <select id="dens">1,2,3,4,5</select></label><button class="pri" id="bt">Verbinden und drucken</button></div>
+<p id="msg"></p>
+<div class="prev" id="prev"></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+const $ = q => document.querySelector(q);
+const NIIM_URL = "https://unpkg.com/@mmote/niimbluelib@0.47.0/dist/umd/niimbluelib.min.js";
+const HEAD_MM = 48, DPMM = 8;
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const deNum = v => { if (v === "" || v == null) return null; if (typeof v === "number") return v; const s = String(v).replace(/[^\d,.\-]/g,"").replace(/\./g,"").replace(",","."); const n = parseFloat(s); return isNaN(n) ? null : n; };
+const fmt = (n, d=0) => n == null ? "–" : n.toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d});
+const hexOk = h => /^#[0-9a-f]{6}$/i.test(h || "") ? h : "#9a9a9a";
+const colL = i => String.fromCharCode(65 + i);
+
+let data = {s: [], w: 50, h: 30, d: 3};
+try {
+  const raw = new URLSearchParams(location.search).get("d") || location.hash.slice(1);
+  const b = raw.replace(/-/g, "+").replace(/_/g, "/");
+  data = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b), c => c.charCodeAt(0))));
+} catch (e) {}
+const linkFor = s => s.u;
+function qrMatrix(text){ const q = qrcode(0, "M"); q.addData(text); q.make(); const n = q.getModuleCount(); return {n, dark:(r,c) => q.isDark(r,c)}; }
+function qrPath(m, x, y, size){ const u = size / (m.n + 2); let d = ""; for (let r = 0; r < m.n; r++) for (let c = 0; c < m.n; c++) if (m.dark(r,c)) d += `M${(x+(c+1)*u).toFixed(3)} ${(y+(r+1)*u).toFixed(3)}h${u.toFixed(3)}v${u.toFixed(3)}h-${u.toFixed(3)}z`; return `<path d="${d}" fill="#000"/>`; }
+const mctx = document.createElement("canvas").getContext("2d");
+function tw10(t, bold){ mctx.font = (bold ? "bold " : "") + "10px Arial, Helvetica, sans-serif"; return mctx.measureText(t).width / 10; }
+function fitText(t, x, y, fs, maxW, bold, anchor){
+  const f = Math.min(fs, maxW / Math.max(tw10(t, bold), .01));
+  return `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" font-family="Arial,Helvetica,sans-serif" font-size="${f.toFixed(2)}"${bold ? ' font-weight="700"' : ""}${anchor ? ` text-anchor="${anchor}"` : ""}>${esc(t)}</text>`;
+}
+function labelInner(s, w, h){
+  const m = qrMatrix(linkFor(s)), pad = 1.5;
+  const lines = [[s.mat, 1.25, true], [s.farbe, 1, false], [s.her, 1, false], [`Düse ${fmt(s.duese)} °C · Bett ${fmt(s.bett)} °C`, .9, false], [`${s.id} · ${fmt(s.dm,2)} mm`, .9, true]].filter(l => l[0]);
+  const weight = lines.reduce((a, l) => a + l[1], 0);
+  if (w < h * 1.2) {
+    const qs = h * .55, top = qs + 1, bh = h - top - pad, u = bh / (weight * 1.18);
+    let y = top;
+    return qrPath(m, (w - qs) / 2, 0.5, qs) + lines.map(([t, k, b]) => { y += u * k * 1.18; return fitText(t, w / 2, y - u * k * .2, u * k, w - 2 * pad, b, "middle"); }).join("");
+  }
+  const q = Math.min(h - 2 * pad, w * .42), tx = q + 2 * pad, tW = w - tx - pad;
+  const top = pad, bh = h - top - pad, u = bh / (weight * 1.18);
+  let y = top;
+  return qrPath(m, pad * .5, (h - q - pad) / 2, q + pad) +
+    lines.map(([t, k, b]) => { y += u * k * 1.18; return fitText(t, tx, y - u * k * .22, u * k, tW, b); }).join("");
+}
+function labelSvg(s, w, h){ return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#fff"/>${labelInner(s,w,h)}</svg>`; }
+async function toCanvas(svg, w, h, pxW){
+  const W = pxW || Math.round(w * DPMM), H = Math.round(h * DPMM);
+  const url = URL.createObjectURL(new Blob([svg], {type:"image/svg+xml"}));
+  const img = new Image(); img.src = url; await img.decode();
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.drawImage(img, 0, 0, W, H); URL.revokeObjectURL(url);
+  const d = g.getImageData(0, 0, W, H), a = d.data;
+  for (let i = 0; i < a.length; i += 4) { const v = (a[i]*.299 + a[i+1]*.587 + a[i+2]*.114) < 150 ? 0 : 255; a[i] = a[i+1] = a[i+2] = v; a[i+3] = 255; }
+  g.putImageData(d, 0, 0);
+  return cv;
+}
+function b1Label(s, w, h){ const pw = Math.min(w, HEAD_MM); return {svg: labelSvg(s, pw, h), pw}; }
+
+function b1Label(s, w, h){ const pw = Math.min(w, HEAD_MM); return {svg: labelSvg(s, pw, h), pw}; }
+let niimClient = null, niimLoad = null;
+function loadNiim(){
+  if (window.niimbluelib) return Promise.resolve(window.niimbluelib);
+  return niimLoad ||= new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = NIIM_URL; sc.onload = () => window.niimbluelib ? res(window.niimbluelib) : rej({code:"nolib"}); sc.onerror = () => { niimLoad = null; rej({code:"nolib"}); }; document.head.appendChild(sc); });
+}
+function btError(e){
+  const n = e?.name || "", m = String(e?.message || "");
+  if (e?.code === "nobt") return "Dieser Browser kann kein Bluetooth (zum Beispiel iPhone/iPad oder Firefox). Nimm Chrome oder Edge am Computer oder auf Android, oder lade das PNG herunter.";
+  if (e?.code === "nolib") return "Die Niimbot-Druckbibliothek konnte nicht geladen werden.";
+  if (n === "NotFoundError" && /cancel/i.test(m)) return "Kein Drucker ausgewählt.";
+  if (n === "SecurityError" || /permissions policy|disallowed|not allowed/i.test(m)) return "Bluetooth ist in dieser eingebetteten Ansicht gesperrt. Versuch es mit der App in einem eigenen Browser-Tab, oder lade das PNG herunter und drucke es mit der Niimbot-App.";
+  if (n === "NetworkError") return "Verbindung zum Drucker abgebrochen. Ist der B1 eingeschaltet und nicht mit dem Handy verbunden?";
+  return "Druck fehlgeschlagen: " + (m || n || "unbekannter Fehler");
+}
+async function printNiim(list, w, h, density, onStep){
+  if (!navigator.bluetooth) throw {code:"nobt"};
+  const L = await loadNiim();
+  if (!niimClient || !niimClient.isConnected?.()) { onStep("Drucker auswählen …"); niimClient = new L.NiimbotBluetoothClient(); await niimClient.connect(); }
+  const task = niimClient.getPrintTaskType?.() ?? "B1";
+  const pages = [];
+  for (const s of list) { const {svg, pw} = b1Label(s, w, h); const cv = await toCanvas(svg, pw, h); pages.push(L.ImageEncoder.encodeCanvas.length >= 3 ? L.ImageEncoder.encodeCanvas(cv, L.PageColorType?.SingleColor ?? 0, "top") : L.ImageEncoder.encodeCanvas(cv, "top")); }
+  const pt = niimClient.abstraction.newPrintTask(task, {totalPages: pages.length, density, labelType: L.LabelType?.WithGaps ?? 1});
+  try {
+    await pt.printInit();
+    for (let i = 0; i < pages.length; i++) { onStep(`Drucke ${i + 1} von ${pages.length} …`); await pt.printPage(pages[i], 1); if (pt.waitForPageFinished) await pt.waitForPageFinished(); }
+    await pt.waitForFinished();
+  } finally { await niimClient.abstraction.printEnd().catch(() => {}); }
+}
+
+
+const {s: list, w, h} = data;
+$("#dens").innerHTML = [1,2,3,4,5].map(d => `<option ${d === (data.d || 3) ? "selected" : ""}>${d}</option>`).join("");
+if (!list || !list.length) { $("#msg").textContent = "Keine Etiketten übergeben. Öffne diese Seite über den Druckknopf im Filamentlager."; $("#bt").disabled = true; }
+else {
+  $("#prev").innerHTML = list.map(s => `<figure>${b1Label(s, w, h).svg}</figure>`).join("");
+  $("#msg").textContent = list.length + " Etikett" + (list.length > 1 ? "en" : "") + " · " + w + " × " + h + " mm";
+  loadNiim().catch(() => {});
+}
+$("#bt").onclick = async () => {
+  const b = $("#bt"), m = $("#msg"); b.disabled = true;
+  try { await printNiim(list, w, h, +$("#dens").value, t => m.textContent = t); m.textContent = "Fertig gedruckt. Du kannst diesen Tab schließen."; }
+  catch (e) { m.textContent = btError(e); }
+  b.disabled = false;
+};
+}
+</script></body></html>
