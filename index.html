@@ -59,8 +59,9 @@ function labelInner(s, w, h){
     lines.map(([t, k, b]) => { y += u * k * 1.18; return fitText(t, tx, y - u * k * .22, u * k, tW, b); }).join("");
 }
 function labelSvg(s, w, h){ return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#fff"/>${labelInner(s,w,h)}</svg>`; }
-async function toCanvas(svg, w, h, pxW){
-  const W = pxW || Math.round(w * DPMM), H = Math.round(h * DPMM);
+async function toCanvas(svg, w, h, pxW, dpmm){
+  dpmm = dpmm || DPMM;
+  const W = pxW || Math.round(w * dpmm), H = Math.round(h * dpmm);
   const url = URL.createObjectURL(new Blob([svg], {type:"image/svg+xml"}));
   const img = new Image(); img.src = url; await img.decode();
   const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
@@ -91,15 +92,22 @@ async function printNiim(list, w, h, density, onStep){
   if (!navigator.bluetooth) throw {code:"nobt"};
   const L = await loadNiim();
   if (!niimClient || !niimClient.isConnected?.()) { onStep("Drucker auswählen …"); niimClient = new L.NiimbotBluetoothClient(); await niimClient.connect(); }
+  const meta = niimClient.getModelMetadata?.() || {};
   const task = niimClient.getPrintTaskType?.() ?? "B1";
+  const dpmm = (meta.dpi || 203) / 25.4, headMm = (meta.printheadPixels || 384) / dpmm, dir = meta.printDirection || "top";
   const pages = [];
-  for (const s of list) { const {svg, pw} = b1Label(s, w, h); const cv = await toCanvas(svg, pw, h); pages.push(L.ImageEncoder.encodeCanvas.length >= 3 ? L.ImageEncoder.encodeCanvas(cv, L.PageColorType?.SingleColor ?? 0, "top") : L.ImageEncoder.encodeCanvas(cv, "top")); }
-  const pt = niimClient.abstraction.newPrintTask(task, {totalPages: pages.length, density, labelType: L.LabelType?.WithGaps ?? 1});
+  for (const s of list) {
+    const pw = Math.min(w, Math.floor(headMm)), pxW = Math.floor(pw * dpmm / 8) * 8;
+    const cv = await toCanvas(labelSvg(s, pw, h), pw, h, pxW, dpmm);
+    pages.push(L.ImageEncoder.encodeCanvas(cv, L.PageColorType?.SingleColor ?? 0, dir));
+  }
+  const proto = niimClient.protocol || niimClient.abstraction;
+  const pt = proto.newPrintTask(task, {totalPages: pages.length, density, labelType: L.LabelType?.WithGaps ?? 1});
   try {
     await pt.printInit();
     for (let i = 0; i < pages.length; i++) { onStep(`Drucke ${i + 1} von ${pages.length} …`); await pt.printPage(pages[i], 1); if (pt.waitForPageFinished) await pt.waitForPageFinished(); }
     await pt.waitForFinished();
-  } finally { await niimClient.abstraction.printEnd().catch(() => {}); }
+  } finally { await (pt.printEnd ? pt.printEnd() : proto.printEnd()).catch(() => {}); }
 }
 
 
