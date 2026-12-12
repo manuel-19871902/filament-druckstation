@@ -45,7 +45,9 @@ function fitText(t, x, y, fs, maxW, bold, anchor){
 }
 function labelInner(s, w, h){
   const m = qrMatrix(linkFor(s)), pad = 1.5;
-  const lines = [[s.mat, 1.25, true], [s.farbe, 1, false], [s.her, 1, false], [`Düse ${fmt(s.duese)} °C · Bett ${fmt(s.bett)} °C`, .9, false], [`${s.id} · ${fmt(s.dm,2)} mm`, .9, true]].filter(l => l[0]);
+  const lines = (s.g
+    ? [[s.mat, 1.35, true], [s.her, 1, false], [`Düse ${fmt(s.duese)} °C`, 1, true], [`Bett ${fmt(s.bett)} °C`, 1, true], [`⌀ ${fmt(s.dm,2)} mm · Sorte`, .85, false]]
+    : [[s.mat, 1.25, true], [s.farbe, 1, false], [s.her, 1, false], [`Düse ${fmt(s.duese)} °C · Bett ${fmt(s.bett)} °C`, .9, false], [`${s.id} · ${fmt(s.dm,2)} mm`, .9, true]]).filter(l => l[0]);
   const weight = lines.reduce((a, l) => a + l[1], 0);
   if (w < h * 1.2) {
     const qs = h * .55, top = qs + 1, bh = h - top - pad, u = bh / (weight * 1.18);

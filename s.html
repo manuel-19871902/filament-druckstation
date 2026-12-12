@@ -48,7 +48,18 @@ function spoolSvg(s, size){
 
 
 const m = document.getElementById("m");
-if (!s.id) m.innerHTML = "<h1>Keine Spule</h1><p class=meta>Dieser Link enthält keine Spulendaten.</p>";
+if (q.get("g")) {
+  document.title = s.her + " " + s.mat;
+  m.innerHTML = `
+   <div class="hero" style="background:var(--panel)">${spoolSvg(Object.assign({}, s, {hex: "#9a9a9a"}))}</div>
+   <p class="id">Sorte</p>
+   <h1>${esc(s.mat)}</h1>
+   <p class="meta">${esc(s.her)}${s.dm ? " · ⌀ " + esc(s.dm.replace(".", ",")) + " mm" : ""}</p>
+   <div class="temps"><div class="temp"><b>${esc(s.duese)} °C</b><span>Düse</span></div><div class="temp"><b>${esc(s.bett)} °C</b><span>Druckbett</span></div></div>
+   <a class="btn" href="${APP_URL}">Zum Filamentlager</a>
+   <p class="small">Im Filamentlager siehst du alle Spulen dieser Sorte mit Restmenge. Auf dem iPhone öffnet sich der Link in der Claude-App.</p>`;
+}
+else if (!s.id) m.innerHTML = "<h1>Keine Spule</h1><p class=meta>Dieser Link enthält keine Spulendaten.</p>";
 else {
   document.title = s.mat + " " + s.farbe;
   const c = hexOk(s.hex);
