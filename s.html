@@ -64,7 +64,7 @@ function spoolSvg(s, size){
 }
 
 
-const API = "";   // URL der Apps-Script-Web-App (…/exec)
+const API = "https://script.google.com/macros/s/AKfycbwlO2GDIcsGIC5QMMH4YSLLIxJF1gSh6_BiFxqHIXCmxQ6FLFrWroBJb5Fh03CUlyaszw/exec";   // URL der Apps-Script-Web-App (…/exec)
 const m = document.getElementById("m");
 const fmt = n => n == null || n === "" ? "–" : Math.round(Number(n)).toLocaleString("de-DE");
 const num = v => { if (v === "" || v == null) return null; const n = Number(String(v).replace(",", ".")); return isFinite(n) ? n : null; };
