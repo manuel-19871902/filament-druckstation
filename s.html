@@ -14,10 +14,27 @@ h1{font-stretch:112%;font-weight:800;font-size:clamp(34px,9vw,48px);line-height:
 .meta{color:var(--mut);margin:8px 0 18px}
 .temps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .temp{background:var(--panel);border-radius:16px;padding:14px 16px}
-.temp b{display:block;font-stretch:112%;font-weight:800;font-size:clamp(34px,10vw,46px);line-height:1.05}
+.temp b{display:block;white-space:nowrap;font-stretch:112%;font-weight:800;font-size:clamp(34px,10vw,46px);line-height:1.05}
 .temp span{font-size:14px;color:var(--mut)}
 a.btn{display:flex;justify-content:center;align-items:center;min-height:52px;margin-top:22px;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;padding:0 16px;text-align:center}
 .small{font-size:14px;color:var(--mut);margin-top:10px}
+.rest{margin:18px 0 4px}.rest b{font-stretch:112%;font-weight:800;font-size:28px}.rest span{color:var(--mut);margin-left:8px}
+.bar{height:12px;border-radius:6px;background:var(--panel);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ink)}.bar.low i{background:#d62b1f}
+.card{background:var(--panel);border-radius:18px;padding:18px;margin-top:22px}
+.card h2{margin:0 0 4px;font-size:20px;font-stretch:112%}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border-radius:12px;padding:4px;margin:12px 0}
+.seg button{min-height:44px;border:0;border-radius:9px;background:none;color:var(--ink);font:inherit;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+label.f{display:block;font-size:14px;color:var(--mut);margin-top:10px}
+label.f input{display:block;width:100%;margin-top:4px;min-height:56px;font:inherit;font-size:28px;font-weight:700;padding:0 14px;border-radius:12px;border:1.5px solid var(--mut);background:var(--bg);color:var(--ink)}
+.calc{font-size:16px;margin:10px 0 0;min-height:24px}
+button.pri{width:100%;min-height:54px;margin-top:14px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:inherit;font-weight:700}
+button.sec{min-height:44px;margin-top:10px;border:1.5px solid var(--mut);border-radius:12px;background:none;color:var(--ink);font:inherit;font-size:15px;padding:0 14px}
+button:disabled{opacity:.5}
+.msg{margin-top:12px;padding:12px 14px;border-radius:12px;background:#e9f7ee;color:#0b5a2a}.msg.err{background:#fdeceb;color:#8a1610}
+details{margin-top:12px}summary{cursor:pointer;color:var(--mut);font-size:15px;min-height:32px}
+.list a{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #8884;color:inherit;text-decoration:none}
+.list i{width:22px;height:22px;border-radius:50%;flex:none;border:1px solid #0003}.list b{margin-left:auto;white-space:nowrap}
 </style></head><body><main id="m"></main>
 <script>
 {
@@ -47,30 +64,104 @@ function spoolSvg(s, size){
 }
 
 
+const API = "";   // URL der Apps-Script-Web-App (…/exec)
 const m = document.getElementById("m");
-if (q.get("g")) {
+const fmt = n => n == null || n === "" ? "–" : Math.round(Number(n)).toLocaleString("de-DE");
+const num = v => { if (v === "" || v == null) return null; const n = Number(String(v).replace(",", ".")); return isFinite(n) ? n : null; };
+const dmTxt = d => d ? " · ⌀ " + esc(String(d).replace(".", ",")) + " mm" : "";
+const temps = x => `<div class="temps"><div class="temp"><b>${esc(x.duese)} °C</b><span>Düse</span></div><div class="temp"><b>${esc(x.bett)} °C</b><span>Druckbett</span></div></div>`;
+async function api(params){
+  const u = new URL(API); for (const k in params) u.searchParams.set(k, params[k]);
+  const r = await fetch(u, {redirect: "follow"}); const j = await r.json();
+  if (!j.ok) throw Object.assign(new Error(j.error || "Fehler"), {pin: j.pin});
+  return j;
+}
+
+function renderGroup(live){
   document.title = s.her + " " + s.mat;
+  const mine = (live || []).filter(x => x.her === s.her && x.mat === s.mat && x.status !== "Leer");
+  const kg = mine.reduce((a, x) => a + (num(x.rest) || 0), 0) / 1000;
   m.innerHTML = `
    <div class="hero" style="background:var(--panel)">${spoolSvg(Object.assign({}, s, {hex: "#9a9a9a"}))}</div>
    <p class="id">Sorte</p>
    <h1>${esc(s.mat)}</h1>
-   <p class="meta">${esc(s.her)}${s.dm ? " · ⌀ " + esc(s.dm.replace(".", ",")) + " mm" : ""}</p>
-   <div class="temps"><div class="temp"><b>${esc(s.duese)} °C</b><span>Düse</span></div><div class="temp"><b>${esc(s.bett)} °C</b><span>Druckbett</span></div></div>
-   <a class="btn" href="${APP_URL}">Zum Filamentlager</a>
-   <p class="small">Im Filamentlager siehst du alle Spulen dieser Sorte mit Restmenge. Auf dem iPhone öffnet sich der Link in der Claude-App.</p>`;
+   <p class="meta">${esc(s.her)}${dmTxt(s.dm)}</p>
+   ${temps(s)}
+   ${live ? `<div class="card"><h2>${mine.length} Spule${mine.length === 1 ? "" : "n"} im Einsatz · ${kg.toLocaleString("de-DE", {maximumFractionDigits: 1})} kg</h2><div class="list">${mine.map(x => `<a href="?i=${encodeURIComponent(x.id)}"><i style="background:${hexOk(x.hex)}"></i><span>${esc(x.farbe)}<br><small style="color:var(--mut)">${esc(x.id)}</small></span><b>${fmt(x.rest)} g</b></a>`).join("") || "<p>Keine aktive Spule.</p>"}</div></div>` : ""}
+   <a class="btn" href="${APP_URL}">Zum Filamentlager</a>`;
+}
+
+function renderSpool(x, live, note){
+  document.title = x.mat + " " + x.farbe;
+  const c = hexOk(x.hex);
+  const sv = Object.assign({}, x, live ? {netto: num(x.netto), rest: num(x.rest)} : {netto: 1, rest: 1});
+  const p = live ? pct(sv) : null;
+  const leer = num(x.leer);
+  m.innerHTML = `
+   <div class="hero" style="background:${c}2a">${spoolSvg(sv)}</div>
+   <p class="id">${esc(x.id)}${live && x.status ? " · " + esc(x.status) : ""}${live && x.ort ? " · " + esc(x.ort) : ""}</p>
+   <h1>${esc(x.mat)} ${esc(x.farbe)}</h1>
+   <p class="meta">${esc(x.her)}${dmTxt(x.dm)}</p>
+   ${temps(x)}
+   ${live ? `<div class="rest"><b>${fmt(x.rest)} g übrig</b><span>${p == null ? "" : Math.round(p * 100) + " % von " + fmt(x.netto) + " g"}</span><div class="bar ${p != null && p < .2 ? "low" : ""}"><i style="width:${p == null ? 0 : Math.round(p * 100)}%"></i></div></div>
+   <form class="card" id="wf">
+    <h2>Restmenge aktualisieren</h2>
+    <div class="seg" role="group"><button type="button" data-mode="w" aria-pressed="true">Spule wiegen</button><button type="button" data-mode="r" aria-pressed="false">Rest direkt</button></div>
+    <label class="f"><span id="lbl">Gewicht mit Spule (g)</span><input id="g" type="number" inputmode="decimal" min="0" step="1" placeholder="${leer != null && num(x.rest) != null ? fmt(num(x.rest) + leer) : ""}" required></label>
+    <p class="calc" id="calc"></p>
+    ${localStorage.getItem("fl-pin") ? "" : `<label class="f">PIN<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required style="font-size:20px"></label>`}
+    <button class="pri" id="save" type="submit">Speichern</button>
+    ${x.status !== "Leer" ? `<button class="sec" type="button" id="empty">Spule ist leer</button>` : ""}
+    <details><summary>Leerspulengewicht: ${leer == null ? "nicht hinterlegt" : fmt(leer) + " g"}${leer != null ? " (ändern)" : ""}</summary>
+     <label class="f">Leere Spule gewogen (g)<input id="lw" type="number" inputmode="decimal" min="0" step="1" value="${leer ?? ""}"></label>
+     <button class="sec" type="button" id="lsave">Leergewicht speichern</button>
+    </details>
+    <div id="msg">${note || ""}</div>
+   </form>` : `<p class="small">Live-Daten sind gerade nicht erreichbar. Angezeigt werden die Daten vom Etikett.</p>`}
+   <a class="btn" href="${APP_URL}#${encodeURIComponent(x.id)}" style="${live ? "background:none;color:var(--ink);border:1.5px solid var(--mut)" : ""}">Im Filamentlager öffnen</a>`;
+  if (!live) return;
+  let mode = "w";
+  const g = document.getElementById("g"), calc = document.getElementById("calc");
+  const result = () => { const v = num(g.value); if (v == null) return null; return mode === "w" ? (leer == null ? null : Math.max(0, Math.round(v - leer))) : Math.max(0, Math.round(v)); };
+  const upd = () => {
+    const r = result(), v = num(g.value);
+    if (mode === "w" && leer == null) calc.textContent = "Erst unten das Leerspulengewicht eintragen.";
+    else if (v == null) calc.textContent = mode === "w" ? `Spule auf die Waage legen. Leerspule: ${fmt(leer)} g.` : "";
+    else { const used = num(x.rest) == null ? null : num(x.rest) - r; calc.innerHTML = `<b>= ${fmt(r)} g Filament</b>${used != null && used > 0 ? ` · ${fmt(used)} g verbraucht` : ""}`; }
+  };
+  for (const b of m.querySelectorAll("[data-mode]")) b.onclick = () => { mode = b.dataset.mode; for (const o of m.querySelectorAll("[data-mode]")) o.setAttribute("aria-pressed", o === b); document.getElementById("lbl").textContent = mode === "w" ? "Gewicht mit Spule (g)" : "Restgewicht Filament (g)"; g.placeholder = mode === "w" ? (leer != null && num(x.rest) != null ? fmt(num(x.rest) + leer) : "") : fmt(x.rest); upd(); g.focus(); };
+  g.oninput = upd; upd();
+  const send = async (params, ok) => {
+    const pinEl = document.getElementById("pin");
+    const pin = pinEl ? pinEl.value.trim() : localStorage.getItem("fl-pin");
+    if (!pin) { pinEl?.focus(); return; }
+    for (const b of m.querySelectorAll("button")) b.disabled = true;
+    document.getElementById("msg").innerHTML = `<p class="msg">Speichere …</p>`;
+    try {
+      const j = await api(Object.assign({a: "set", i: x.id, pin}, params));
+      localStorage.setItem("fl-pin", pin);
+      renderSpool(j.spool, true, `<p class="msg">${ok(j.spool)}</p>`);
+    } catch (e) {
+      if (e.pin) localStorage.removeItem("fl-pin");
+      for (const b of m.querySelectorAll("button")) b.disabled = false;
+      document.getElementById("msg").innerHTML = `<p class="msg err">${esc(e.message === "Failed to fetch" ? "Keine Verbindung zur Tabelle." : e.message)}${e.pin ? " Bitte neu eingeben." : ""}</p>`;
+      if (e.pin) renderSpool(x, true, `<p class="msg err">PIN falsch. Bitte neu eingeben.</p>`);
+    }
+  };
+  document.getElementById("wf").onsubmit = e => { e.preventDefault(); const r = result(); if (r == null) { upd(); return; } send({rest: r}, y => `Gespeichert: ${fmt(y.rest)} g übrig.`); };
+  const em = document.getElementById("empty"); if (em) em.onclick = () => send({status: "Leer"}, () => "Als leer markiert.");
+  document.getElementById("lsave").onclick = () => { const v = num(document.getElementById("lw").value); if (v == null) return; send({leer: Math.round(v)}, y => `Leerspule ${fmt(y.leer)} g gespeichert.`); };
+}
+
+if (q.get("g")) {
+  renderGroup(null);
+  if (API) api({}).then(j => renderGroup(j.spools)).catch(() => {});
 }
 else if (!s.id) m.innerHTML = "<h1>Keine Spule</h1><p class=meta>Dieser Link enthält keine Spulendaten.</p>";
 else {
-  document.title = s.mat + " " + s.farbe;
-  const c = hexOk(s.hex);
-  m.innerHTML = `
-   <div class="hero" style="background:${c}2a">${spoolSvg(s)}</div>
-   <p class="id">${esc(s.id)}</p>
-   <h1>${esc(s.mat)} ${esc(s.farbe)}</h1>
-   <p class="meta">${esc(s.her)}${s.dm ? " · ⌀ " + esc(s.dm.replace(".", ",")) + " mm" : ""}</p>
-   <div class="temps"><div class="temp"><b>${esc(s.duese)} °C</b><span>Düse</span></div><div class="temp"><b>${esc(s.bett)} °C</b><span>Druckbett</span></div></div>
-   <a class="btn" href="${APP_URL}#${encodeURIComponent(s.id)}">Restmenge und Verbrauch im Filamentlager</a>
-   <p class="small">Die Restmenge steht im Filamentlager. Auf dem iPhone öffnet sich der Link in der Claude-App, dort findest du die Spule unter ${esc(s.id)}.</p>`;
+  if (s.mat) renderSpool(s, false);
+  if (API) { if (s.mat) document.querySelector(".small")?.replaceChildren("Lade aktuellen Stand …"); api({i: s.id}).then(j => renderSpool(j.spool, true)).catch(e => { if (!s.mat) m.innerHTML = `<h1>${esc(s.id)}</h1><p class=meta>${esc(e.message)}</p>`; }); }
+  else if (!s.mat) m.innerHTML = `<h1>${esc(s.id)}</h1><p class=meta>Keine Daten.</p>`;
 }
 }
 </script></body></html>
