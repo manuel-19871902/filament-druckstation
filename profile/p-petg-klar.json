@@ -1,0 +1,93 @@
+{
+    "bottom_shell_layers": "0",
+    "brim_type": "outer_only",
+    "brim_width": "3",
+    "default_acceleration": [
+        "500",
+        "nil",
+        "nil"
+    ],
+    "enable_prime_tower": "0",
+    "from": "User",
+    "infill_direction": "90",
+    "infill_wall_overlap": "0%",
+    "inherits": "0.20mm Standard @BBL P2S",
+    "initial_layer_infill_speed": [
+        "15",
+        "nil",
+        "nil"
+    ],
+    "initial_layer_print_height": "0.15",
+    "initial_layer_speed": [
+        "15",
+        "nil",
+        "nil"
+    ],
+    "initial_layer_travel_acceleration": [
+        "500",
+        "nil",
+        "nil"
+    ],
+    "inner_wall_speed": [
+        "25",
+        "nil",
+        "nil"
+    ],
+    "internal_solid_infill_speed": [
+        "50",
+        "nil",
+        "nil"
+    ],
+    "layer_height": "0.08",
+    "name": "0.08 PETG Klar (Manni)",
+    "outer_wall_acceleration": [
+        "500",
+        "nil",
+        "nil"
+    ],
+    "outer_wall_speed": [
+        "40",
+        "nil",
+        "nil"
+    ],
+    "prime_tower_infill_gap": "100%",
+    "prime_tower_rib_wall": "0",
+    "print_extruder_id": [
+        "1",
+        "1",
+        "1"
+    ],
+    "print_extruder_variant": [
+        "Direct Drive Standard",
+        "Direct Drive High Flow",
+        "Direct Drive E3D High Flow"
+    ],
+    "print_settings_id": "0.08 PETG Klar (Manni)",
+    "reduce_crossing_wall": "1",
+    "seam_position": "back",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "alignedrectilinear",
+    "sparse_infill_speed": [
+        "50",
+        "nil",
+        "nil"
+    ],
+    "top_shell_layers": "0",
+    "top_surface_acceleration": [
+        "500",
+        "nil",
+        "nil"
+    ],
+    "top_surface_speed": [
+        "50",
+        "nil",
+        "nil"
+    ],
+    "travel_acceleration": [
+        "500",
+        "nil",
+        "nil"
+    ],
+    "version": "2.9.0.89",
+    "wall_loops": "1"
+}

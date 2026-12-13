@@ -1,0 +1,101 @@
+{
+    "bottom_surface_pattern": "alignedrectilinear",
+    "default_acceleration": [
+        "800",
+        "nil",
+        "nil"
+    ],
+    "from": "User",
+    "inherits": "0.20mm Standard @BBL P2S",
+    "initial_layer_acceleration": [
+        "1000",
+        "nil",
+        "nil"
+    ],
+    "initial_layer_infill_speed": [
+        "70",
+        "nil",
+        "nil"
+    ],
+    "initial_layer_speed": [
+        "70",
+        "nil",
+        "nil"
+    ],
+    "initial_layer_travel_acceleration": [
+        "1000",
+        "nil",
+        "nil"
+    ],
+    "inner_wall_speed": [
+        "70",
+        "nil",
+        "nil"
+    ],
+    "internal_solid_infill_pattern": "alignedrectilinear",
+    "internal_solid_infill_speed": [
+        "70",
+        "nil",
+        "nil"
+    ],
+    "name": "0.20 Transparent schnell (Manni)",
+    "outer_wall_acceleration": [
+        "1000",
+        "nil",
+        "nil"
+    ],
+    "outer_wall_speed": [
+        "70",
+        "nil",
+        "nil"
+    ],
+    "print_extruder_id": [
+        "1",
+        "1",
+        "1"
+    ],
+    "print_extruder_variant": [
+        "Direct Drive Standard",
+        "Direct Drive High Flow",
+        "Direct Drive E3D High Flow"
+    ],
+    "print_settings_id": "0.20 Transparent schnell (Manni)",
+    "skeleton_infill_density": "100%",
+    "skin_infill_density": "100%",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "alignedrectilinear",
+    "sparse_infill_speed": [
+        "70",
+        "nil",
+        "nil"
+    ],
+    "sub_top_surface_pattern": "alignedrectilinear",
+    "support_speed": [
+        "75",
+        "nil",
+        "nil"
+    ],
+    "top_surface_acceleration": [
+        "1000",
+        "nil",
+        "nil"
+    ],
+    "top_surface_pattern": "alignedrectilinear",
+    "top_surface_speed": [
+        "70",
+        "nil",
+        "nil"
+    ],
+    "travel_acceleration": [
+        "1000",
+        "nil",
+        "nil"
+    ],
+    "travel_speed": [
+        "800",
+        "nil",
+        "nil"
+    ],
+    "version": "2.9.0.89",
+    "wall_loops": "3"
+}

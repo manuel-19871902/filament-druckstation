@@ -1,0 +1,67 @@
+{
+    "fan_max_speed": [
+        "0"
+    ],
+    "fan_min_speed": [
+        "0"
+    ],
+    "filament_extruder_variant": [
+        "Direct Drive Standard",
+        "Direct Drive High Flow",
+        "Direct Drive E3D High Flow"
+    ],
+    "filament_flow_ratio": [
+        "1.05",
+        "nil",
+        "nil"
+    ],
+    "filament_max_volumetric_speed": [
+        "2.5",
+        "nil",
+        "nil"
+    ],
+    "filament_retraction_length": [
+        "0.8",
+        "0.4",
+        "0.4"
+    ],
+    "filament_retraction_speed": [
+        "30",
+        "nil",
+        "nil"
+    ],
+    "filament_settings_id": [
+        "Bambu PETG Transparent Glasoptik"
+    ],
+    "filament_z_hop": [
+        "0.4",
+        "nil",
+        "nil"
+    ],
+    "from": "User",
+    "inherits": "Bambu PETG Basic @BBL P2S 0.4 nozzle",
+    "name": "Bambu PETG Transparent Glasoptik",
+    "nozzle_temperature": [
+        "265",
+        "nil",
+        "nil"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "260",
+        "nil",
+        "nil"
+    ],
+    "overhang_fan_speed": [
+        "0"
+    ],
+    "overhang_fan_threshold": [
+        "0%"
+    ],
+    "reduce_fan_stop_start_freq": [
+        "0"
+    ],
+    "temperature_vitrification": [
+        "85"
+    ],
+    "version": "2.9.0.89"
+}

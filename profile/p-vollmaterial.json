@@ -1,0 +1,50 @@
+{
+    "from": "User",
+    "inherits": "0.20mm Standard @BBL P2S",
+    "initial_layer_infill_speed": [
+        "110",
+        "nil",
+        "nil"
+    ],
+    "initial_layer_print_height": "0.22",
+    "inner_wall_speed": [
+        "100",
+        "nil",
+        "nil"
+    ],
+    "internal_solid_infill_speed": [
+        "120",
+        "nil",
+        "nil"
+    ],
+    "name": "0.20 Vollmaterial (Manni)",
+    "outer_wall_speed": [
+        "100",
+        "nil",
+        "nil"
+    ],
+    "print_extruder_id": [
+        "1",
+        "1",
+        "1"
+    ],
+    "print_extruder_variant": [
+        "Direct Drive Standard",
+        "Direct Drive High Flow",
+        "Direct Drive E3D High Flow"
+    ],
+    "print_settings_id": "0.20 Vollmaterial (Manni)",
+    "skeleton_infill_density": "100%",
+    "skin_infill_density": "100%",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "sparse_infill_speed": [
+        "120",
+        "nil",
+        "nil"
+    ],
+    "top_surface_pattern": "archimedeanchords",
+    "version": "2.9.0.89",
+    "wall_loops": "3",
+    "wall_sequence": "outer wall/inner wall"
+}
