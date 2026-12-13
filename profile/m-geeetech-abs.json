@@ -1,0 +1,81 @@
+{
+    "bridge_speed": [
+        "30",
+        "nil",
+        "nil"
+    ],
+    "brim_type": "outer_only",
+    "brim_width": "5",
+    "from": "User",
+    "gap_infill_speed": [
+        "100",
+        "nil",
+        "nil"
+    ],
+    "inherits": "0.20mm Standard @BBL P2S",
+    "initial_layer_infill_speed": [
+        "45",
+        "nil",
+        "nil"
+    ],
+    "initial_layer_print_height": "0.24",
+    "initial_layer_speed": [
+        "30",
+        "nil",
+        "nil"
+    ],
+    "inner_wall_acceleration": [
+        "5000",
+        "nil",
+        "nil"
+    ],
+    "inner_wall_speed": [
+        "170",
+        "nil",
+        "nil"
+    ],
+    "internal_solid_infill_speed": [
+        "170",
+        "nil",
+        "nil"
+    ],
+    "name": "0.20 Geeetech ABS+ (Manni)",
+    "outer_wall_acceleration": [
+        "3000",
+        "nil",
+        "nil"
+    ],
+    "outer_wall_speed": [
+        "120",
+        "nil",
+        "nil"
+    ],
+    "print_extruder_id": [
+        "1",
+        "1",
+        "1"
+    ],
+    "print_extruder_variant": [
+        "Direct Drive Standard",
+        "Direct Drive High Flow",
+        "Direct Drive E3D High Flow"
+    ],
+    "print_settings_id": "0.20 Geeetech ABS+ (Manni)",
+    "sparse_infill_speed": [
+        "190",
+        "nil",
+        "nil"
+    ],
+    "top_surface_acceleration": [
+        "3000",
+        "nil",
+        "nil"
+    ],
+    "top_surface_speed": [
+        "100",
+        "nil",
+        "nil"
+    ],
+    "version": "2.9.0.89",
+    "wall_loops": "3"
+}
