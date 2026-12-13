@@ -65,6 +65,7 @@
     "print_settings_id": "0.08 PETG Klar (Manni)",
     "reduce_crossing_wall": "1",
     "seam_position": "back",
+    "skirt_loops": "3",
     "sparse_infill_density": "100%",
     "sparse_infill_pattern": "alignedrectilinear",
     "sparse_infill_speed": [

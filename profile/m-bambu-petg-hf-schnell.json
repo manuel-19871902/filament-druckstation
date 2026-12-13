@@ -63,6 +63,7 @@
     ],
     "print_settings_id": "0.28 Bambu PETG HF Schnell (Manni)",
     "seam_position": "aligned",
+    "skirt_loops": "3",
     "sparse_infill_density": "15%",
     "sparse_infill_pattern": "gyroid",
     "sparse_infill_speed": [

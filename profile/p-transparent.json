@@ -62,6 +62,7 @@
     "print_settings_id": "0.20 Transparent schnell (Manni)",
     "skeleton_infill_density": "100%",
     "skin_infill_density": "100%",
+    "skirt_loops": "3",
     "sparse_infill_density": "100%",
     "sparse_infill_pattern": "alignedrectilinear",
     "sparse_infill_speed": [

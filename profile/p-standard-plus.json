@@ -14,5 +14,6 @@
         "Direct Drive E3D High Flow"
     ],
     "print_settings_id": "0.20 Standard+ (Manni)",
+    "skirt_loops": "3",
     "version": "2.9.0.89"
 }

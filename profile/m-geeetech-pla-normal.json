@@ -63,6 +63,7 @@
     ],
     "print_settings_id": "0.20 Geeetech PLA Normal (Manni)",
     "seam_position": "aligned",
+    "skirt_loops": "3",
     "sparse_infill_density": "15%",
     "sparse_infill_pattern": "grid",
     "sparse_infill_speed": [

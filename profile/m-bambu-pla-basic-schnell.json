@@ -63,6 +63,7 @@
     ],
     "print_settings_id": "0.28 Bambu PLA Basic Schnell (Manni)",
     "seam_position": "aligned",
+    "skirt_loops": "3",
     "sparse_infill_density": "10%",
     "sparse_infill_pattern": "grid",
     "sparse_infill_speed": [
