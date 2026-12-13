@@ -1,0 +1,91 @@
+{
+    "bottom_shell_layers": "3",
+    "bridge_speed": [
+        "50",
+        "nil",
+        "nil"
+    ],
+    "brim_type": "auto_brim",
+    "from": "User",
+    "fuzzy_skin": "external",
+    "fuzzy_skin_point_distance": "0.8",
+    "fuzzy_skin_thickness": "0.3",
+    "gap_infill_speed": [
+        "100",
+        "nil",
+        "nil"
+    ],
+    "inherits": "0.20mm Standard @BBL P2S",
+    "initial_layer_infill_speed": [
+        "75",
+        "nil",
+        "nil"
+    ],
+    "initial_layer_print_height": "0.2",
+    "initial_layer_speed": [
+        "50",
+        "nil",
+        "nil"
+    ],
+    "inner_wall_acceleration": [
+        "8000",
+        "nil",
+        "nil"
+    ],
+    "inner_wall_speed": [
+        "250",
+        "nil",
+        "nil"
+    ],
+    "internal_solid_infill_speed": [
+        "250",
+        "nil",
+        "nil"
+    ],
+    "layer_height": "0.20",
+    "name": "Bambu PLA Matte Fuzzy Skin 0.20mm (Manni)",
+    "outer_wall_acceleration": [
+        "2000",
+        "nil",
+        "nil"
+    ],
+    "outer_wall_speed": [
+        "80",
+        "nil",
+        "nil"
+    ],
+    "print_extruder_id": [
+        "1",
+        "1",
+        "1"
+    ],
+    "print_extruder_variant": [
+        "Direct Drive Standard",
+        "Direct Drive High Flow",
+        "Direct Drive E3D High Flow"
+    ],
+    "print_settings_id": "Bambu PLA Matte Fuzzy Skin 0.20mm (Manni)",
+    "seam_position": "aligned",
+    "skirt_loops": "3",
+    "sparse_infill_density": "15%",
+    "sparse_infill_pattern": "grid",
+    "sparse_infill_speed": [
+        "250",
+        "nil",
+        "nil"
+    ],
+    "top_shell_layers": "5",
+    "top_surface_acceleration": [
+        "3000",
+        "nil",
+        "nil"
+    ],
+    "top_surface_speed": [
+        "150",
+        "nil",
+        "nil"
+    ],
+    "version": "2.9.0.89",
+    "wall_loops": "3",
+    "wall_sequence": "inner-outer-inner wall"
+}
