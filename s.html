@@ -88,7 +88,7 @@ function renderGroup(live){
    <p class="meta">${esc(s.her)}${dmTxt(s.dm)}</p>
    ${temps(s)}
    ${live ? `<div class="card"><h2>${mine.length} Spule${mine.length === 1 ? "" : "n"} im Einsatz · ${kg.toLocaleString("de-DE", {maximumFractionDigits: 1})} kg</h2><div class="list">${mine.map(x => `<a href="?i=${encodeURIComponent(x.id)}"><i style="background:${hexOk(x.hex)}"></i><span>${esc(x.farbe)}<br><small style="color:var(--mut)">${esc(x.id)}</small></span><b>${fmt(x.rest)} g</b></a>`).join("") || "<p>Keine aktive Spule.</p>"}</div></div>` : ""}
-   <a class="btn" href="${APP_URL}">Zum Filamentlager</a>`;
+   <a class="btn" href="s.html">Zum Filamentlager</a>`;
 }
 
 function renderSpool(x, live, note){
@@ -157,7 +157,28 @@ if (q.get("g")) {
   renderGroup(null);
   if (API) api({}).then(j => renderGroup(j.spools)).catch(() => {});
 }
-else if (!s.id) m.innerHTML = "<h1>Keine Spule</h1><p class=meta>Dieser Link enthält keine Spulendaten.</p>";
+else if (!s.id) {
+  document.title = "Filamentlager";
+  let all = null, f = "", showEmpty = false;
+  const draw = () => {
+    const ql = f.toLowerCase();
+    const list = (all || []).filter(x => (showEmpty || x.status !== "Leer") && (!ql || [x.id, x.her, x.mat, x.farbe, x.ort].join(" ").toLowerCase().includes(ql)))
+      .sort((a, b) => String(a.mat).localeCompare(b.mat, "de") || String(a.her).localeCompare(b.her, "de") || String(a.id).localeCompare(b.id, "de", {numeric: true}));
+    const mats = [...new Set(list.map(x => x.mat))];
+    const act = (all || []).filter(x => x.status !== "Leer"), kg = act.reduce((a, x) => a + (num(x.rest) || 0), 0) / 1000;
+    const low = act.filter(x => num(x.netto) && num(x.rest) / num(x.netto) < .2).length;
+    document.getElementById("res").innerHTML = mats.map(mt => { const r = list.filter(x => x.mat === mt); return `<div class="card"><h2>${esc(mt)} <small style="font-weight:400;color:var(--mut);font-size:15px">${r.length} · ${(r.reduce((a, x) => a + (num(x.rest) || 0), 0) / 1000).toLocaleString("de-DE", {maximumFractionDigits: 1})} kg</small></h2><div class="list">${r.map(x => { const p = num(x.netto) ? num(x.rest) / num(x.netto) : null; return `<a href="?i=${encodeURIComponent(x.id)}" style="${x.status === "Leer" ? "opacity:.5" : ""}"><i style="background:${hexOk(x.hex)}"></i><span>${esc(x.farbe)}<br><small style="color:var(--mut)">${esc(x.her)} · ${esc(x.id)}</small></span><b style="${p != null && p < .2 ? "color:#d62b1f" : ""}">${fmt(x.rest)} g</b></a>`; }).join("")}</div></div>`; }).join("") || `<p class="meta">Nichts gefunden.</p>`;
+    document.getElementById("sum").textContent = `${act.length} Spulen · ${kg.toLocaleString("de-DE", {maximumFractionDigits: 1})} kg${low ? " · " + low + " fast leer" : ""}`;
+  };
+  m.innerHTML = `<h1>Filamentlager</h1><p class="meta" id="sum">${API ? "Lade aktuellen Stand …" : "Keine Verbindung eingerichtet."}</p>
+   <label class="f" style="margin-top:0"><input id="q" type="search" placeholder="Suchen: Farbe, Material, Nummer …" style="font-size:18px;font-weight:400"></label>
+   <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px;color:var(--mut)"><input type="checkbox" id="em"> Leere Spulen zeigen</label>
+   <div id="res"></div>
+   <a class="btn" href="${APP_URL}" style="background:none;color:var(--ink);border:1.5px solid var(--mut)">Filamentlager in Claude (am Computer)</a>`;
+  document.getElementById("q").oninput = e => { f = e.target.value; draw(); };
+  document.getElementById("em").onchange = e => { showEmpty = e.target.checked; draw(); };
+  if (API) api({}).then(j => { all = j.spools; draw(); }).catch(e => { document.getElementById("sum").textContent = "Live-Daten nicht erreichbar: " + e.message; });
+}
 else {
   if (s.mat) renderSpool(s, false);
   if (API) { if (s.mat) document.querySelector(".small")?.replaceChildren("Lade aktuellen Stand …"); api({i: s.id}).then(j => renderSpool(j.spool, true)).catch(e => { if (!s.mat) m.innerHTML = `<h1>${esc(s.id)}</h1><p class=meta>${esc(e.message)}</p>`; }); }
