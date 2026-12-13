@@ -1,7 +1,7 @@
 {
     "bottom_shell_layers": "3",
     "bridge_speed": [
-        "50",
+        "40",
         "nil",
         "nil"
     ],
@@ -14,39 +14,40 @@
     ],
     "inherits": "0.20mm Standard @BBL P2S",
     "initial_layer_infill_speed": [
-        "75",
+        "60",
         "nil",
         "nil"
     ],
     "initial_layer_print_height": "0.24",
     "initial_layer_speed": [
-        "50",
+        "40",
         "nil",
         "nil"
     ],
     "inner_wall_acceleration": [
-        "8000",
+        "6000",
         "nil",
         "nil"
     ],
     "inner_wall_speed": [
-        "250",
+        "140",
         "nil",
         "nil"
     ],
     "internal_solid_infill_speed": [
-        "250",
+        "140",
         "nil",
         "nil"
     ],
-    "name": "0.20 Bambu PLA Matte (Manni)",
+    "layer_height": "0.20",
+    "name": "0.20 Geeetech PLA Normal (Manni)",
     "outer_wall_acceleration": [
-        "5000",
+        "4000",
         "nil",
         "nil"
     ],
     "outer_wall_speed": [
-        "200",
+        "120",
         "nil",
         "nil"
     ],
@@ -60,12 +61,12 @@
         "Direct Drive High Flow",
         "Direct Drive E3D High Flow"
     ],
-    "print_settings_id": "0.20 Bambu PLA Matte (Manni)",
+    "print_settings_id": "0.20 Geeetech PLA Normal (Manni)",
     "seam_position": "aligned",
     "sparse_infill_density": "15%",
     "sparse_infill_pattern": "grid",
     "sparse_infill_speed": [
-        "250",
+        "150",
         "nil",
         "nil"
     ],
@@ -76,7 +77,7 @@
         "nil"
     ],
     "top_surface_speed": [
-        "150",
+        "100",
         "nil",
         "nil"
     ],

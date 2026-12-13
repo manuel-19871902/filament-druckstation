@@ -1,52 +1,53 @@
 {
-    "bottom_shell_layers": "4",
+    "bottom_shell_layers": "5",
     "bridge_speed": [
-        "30",
+        "50",
         "nil",
         "nil"
     ],
     "brim_type": "auto_brim",
     "from": "User",
     "gap_infill_speed": [
-        "80",
+        "75",
         "nil",
         "nil"
     ],
     "inherits": "0.20mm Standard @BBL P2S",
     "initial_layer_infill_speed": [
-        "60",
+        "75",
         "nil",
         "nil"
     ],
-    "initial_layer_print_height": "0.24",
+    "initial_layer_print_height": "0.2",
     "initial_layer_speed": [
-        "40",
+        "50",
         "nil",
         "nil"
     ],
     "inner_wall_acceleration": [
-        "6000",
+        "8000",
         "nil",
         "nil"
     ],
     "inner_wall_speed": [
-        "150",
+        "140",
         "nil",
         "nil"
     ],
     "internal_solid_infill_speed": [
-        "150",
+        "140",
         "nil",
         "nil"
     ],
-    "name": "0.20 Geeetech PLA Wood (Manni)",
+    "layer_height": "0.12",
+    "name": "0.12 Eryone PLA & PLA+ HQ (Manni)",
     "outer_wall_acceleration": [
-        "3000",
+        "2000",
         "nil",
         "nil"
     ],
     "outer_wall_speed": [
-        "100",
+        "90",
         "nil",
         "nil"
     ],
@@ -60,27 +61,27 @@
         "Direct Drive High Flow",
         "Direct Drive E3D High Flow"
     ],
-    "print_settings_id": "0.20 Geeetech PLA Wood (Manni)",
+    "print_settings_id": "0.12 Eryone PLA & PLA+ HQ (Manni)",
     "seam_position": "back",
-    "sparse_infill_density": "20%",
+    "sparse_infill_density": "15%",
     "sparse_infill_pattern": "grid",
     "sparse_infill_speed": [
-        "165",
+        "250",
         "nil",
         "nil"
     ],
-    "top_shell_layers": "5",
+    "top_shell_layers": "8",
     "top_surface_acceleration": [
-        "3000",
+        "2000",
         "nil",
         "nil"
     ],
     "top_surface_speed": [
-        "80",
+        "75",
         "nil",
         "nil"
     ],
     "version": "2.9.0.89",
     "wall_loops": "3",
-    "wall_sequence": "inner wall/outer wall"
+    "wall_sequence": "inner-outer-inner wall"
 }

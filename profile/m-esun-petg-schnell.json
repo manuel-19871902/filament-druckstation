@@ -1,52 +1,53 @@
 {
-    "bottom_shell_layers": "4",
+    "bottom_shell_layers": "3",
     "bridge_speed": [
-        "30",
+        "25",
         "nil",
         "nil"
     ],
     "brim_type": "auto_brim",
     "from": "User",
     "gap_infill_speed": [
-        "100",
+        "70",
         "nil",
         "nil"
     ],
     "inherits": "0.20mm Standard @BBL P2S",
     "initial_layer_infill_speed": [
-        "60",
+        "45",
         "nil",
         "nil"
     ],
-    "initial_layer_print_height": "0.24",
+    "initial_layer_print_height": "0.28",
     "initial_layer_speed": [
-        "40",
+        "30",
         "nil",
         "nil"
     ],
     "inner_wall_acceleration": [
-        "6000",
+        "5000",
         "nil",
         "nil"
     ],
     "inner_wall_speed": [
-        "200",
+        "95",
         "nil",
         "nil"
     ],
     "internal_solid_infill_speed": [
-        "200",
+        "100",
         "nil",
         "nil"
     ],
-    "name": "0.20 Bambu PETG HF (Manni)",
+    "layer_height": "0.28",
+    "name": "0.28 eSun PETG Schnell (Manni)",
     "outer_wall_acceleration": [
-        "4000",
+        "3000",
         "nil",
         "nil"
     ],
     "outer_wall_speed": [
-        "120",
+        "90",
         "nil",
         "nil"
     ],
@@ -60,27 +61,27 @@
         "Direct Drive High Flow",
         "Direct Drive E3D High Flow"
     ],
-    "print_settings_id": "0.20 Bambu PETG HF (Manni)",
+    "print_settings_id": "0.28 eSun PETG Schnell (Manni)",
     "seam_position": "aligned",
-    "sparse_infill_density": "20%",
+    "sparse_infill_density": "15%",
     "sparse_infill_pattern": "gyroid",
     "sparse_infill_speed": [
-        "220",
+        "100",
         "nil",
         "nil"
     ],
-    "top_shell_layers": "5",
+    "top_shell_layers": "4",
     "top_surface_acceleration": [
         "3000",
         "nil",
         "nil"
     ],
     "top_surface_speed": [
-        "100",
+        "70",
         "nil",
         "nil"
     ],
     "version": "2.9.0.89",
-    "wall_loops": "3",
+    "wall_loops": "2",
     "wall_sequence": "inner wall/outer wall"
 }

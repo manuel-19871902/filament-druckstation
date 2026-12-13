@@ -1,28 +1,26 @@
 {
-    "bottom_shell_layers": "4",
+    "bottom_shell_layers": "6",
     "bridge_speed": [
         "30",
         "nil",
         "nil"
     ],
-    "brim_object_gap": "0",
-    "brim_type": "outer_only",
-    "brim_width": "5",
+    "brim_type": "auto_brim",
     "from": "User",
     "gap_infill_speed": [
-        "100",
+        "30",
         "nil",
         "nil"
     ],
     "inherits": "0.20mm Standard @BBL P2S",
     "initial_layer_infill_speed": [
-        "45",
+        "60",
         "nil",
         "nil"
     ],
-    "initial_layer_print_height": "0.24",
+    "initial_layer_print_height": "0.2",
     "initial_layer_speed": [
-        "30",
+        "40",
         "nil",
         "nil"
     ],
@@ -32,23 +30,24 @@
         "nil"
     ],
     "inner_wall_speed": [
-        "170",
+        "90",
         "nil",
         "nil"
     ],
     "internal_solid_infill_speed": [
-        "170",
+        "90",
         "nil",
         "nil"
     ],
-    "name": "0.20 Geeetech ABS+ (Manni)",
+    "layer_height": "0.12",
+    "name": "0.12 Bambu PETG Translucent HQ (Manni)",
     "outer_wall_acceleration": [
-        "3000",
+        "2000",
         "nil",
         "nil"
     ],
     "outer_wall_speed": [
-        "120",
+        "40",
         "nil",
         "nil"
     ],
@@ -62,23 +61,23 @@
         "Direct Drive High Flow",
         "Direct Drive E3D High Flow"
     ],
-    "print_settings_id": "0.20 Geeetech ABS+ (Manni)",
+    "print_settings_id": "0.12 Bambu PETG Translucent HQ (Manni)",
     "seam_position": "back",
     "sparse_infill_density": "15%",
     "sparse_infill_pattern": "gyroid",
     "sparse_infill_speed": [
-        "190",
+        "170",
         "nil",
         "nil"
     ],
-    "top_shell_layers": "5",
+    "top_shell_layers": "8",
     "top_surface_acceleration": [
-        "3000",
+        "2000",
         "nil",
         "nil"
     ],
     "top_surface_speed": [
-        "100",
+        "30",
         "nil",
         "nil"
     ],
