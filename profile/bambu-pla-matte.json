@@ -1,0 +1,22 @@
+{
+    "filament_cost": [
+        "22.99"
+    ],
+    "filament_extruder_variant": [
+        "Direct Drive Standard",
+        "Direct Drive High Flow",
+        "Direct Drive E3D High Flow"
+    ],
+    "filament_flow_ratio": [
+        "1.029",
+        "nil",
+        "nil"
+    ],
+    "filament_settings_id": [
+        "Bambu PLA Matte Manni"
+    ],
+    "from": "User",
+    "inherits": "Bambu PLA Matte @BBL P2S",
+    "name": "Bambu PLA Matte Manni",
+    "version": "2.9.0.89"
+}

@@ -1,0 +1,35 @@
+{
+    "filament_cost": [
+        "22.99"
+    ],
+    "filament_extruder_variant": [
+        "Direct Drive Standard",
+        "Direct Drive High Flow",
+        "Direct Drive E3D High Flow"
+    ],
+    "filament_flow_ratio": [
+        "0.931",
+        "nil",
+        "nil"
+    ],
+    "filament_settings_id": [
+        "Bambu PETG HF Manni"
+    ],
+    "from": "User",
+    "inherits": "Bambu PETG HF @BBL P2S 0.4 nozzle",
+    "name": "Bambu PETG HF Manni",
+    "nozzle_temperature": [
+        "250",
+        "nil",
+        "nil"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "255",
+        "nil",
+        "nil"
+    ],
+    "textured_plate_temp": [
+        "75"
+    ],
+    "version": "2.9.0.89"
+}

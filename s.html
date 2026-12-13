@@ -64,6 +64,11 @@ function spoolSvg(s, size){
 }
 
 
+const PROF = {"Bambu Lab|PLA Basic":[["bambu-pla-basic","Bambu PLA Basic Manni"]],"Bambu Lab|PLA Matte":[["bambu-pla-matte","Bambu PLA Matte Manni"]],"Bambu Lab|PETG HF":[["bambu-petg-hf","Bambu PETG HF Manni"]],"Bambu Lab|PETG Translucent":[["bambu-petg-translucent","Bambu PETG Translucent Manni"]],
+ "Geeetech|PLA":[["geeetech-pla","0,4 mm"],["geeetech-pla-02","0,2 mm"],["geeetech-pla-08","0,8 mm"]],"Geeetech|PLA Silk":[["geeetech-pla-silk","GEE-002 PLA Silk"]],"Geeetech|PLA Silk Dual":[["geeetech-pla-silk","GEE-002 PLA Silk"]],"Geeetech|PLA Matte":[["geeetech-pla-matte","GEE-003 PLA Matte"]],"Geeetech|PLA Wood":[["geeetech-pla-wood","GEE-012 PLA Wood"]],"Geeetech|PETG":[["geeetech-petg","GEE-007 PETG"]],"Geeetech|ABS+":[["geeetech-abs","0,4 mm"],["geeetech-abs-08","0,8 mm"]],
+ "Eryone|PLA":[["eryone-pla","ERY-001 PLA"]],"Eryone|PLA+":[["eryone-pla","ERY-001 PLA"]],"Eryone|PETG-CF":[["eryone-petg-cf","ERY-021 PETG-CF"]],
+ "eSun|PETG":[["esun-petg-klar","Basis „klar“ (zuerst importieren)"],["esun-petg","„funktional“ mit Lüfter"]]};
+const profBlock = (her, mat) => { const l = PROF[her + "|" + mat]; if (!l) return ""; return `<div class="card"><h2>Druckprofil für Bambu Studio</h2><div class="list">${l.map(([f, t]) => `<a href="profile/${f}.json" download="${f}.json"><span>${esc(t)}</span><b>Laden</b></a>`).join("")}</div><p class="small">Am Computer in Bambu Studio: Datei → Importieren → Konfigurationen importieren. <a href="profile/alle-profile.zip" style="color:inherit">Alle Profile als ZIP</a></p></div>`; };
 const API = "https://script.google.com/macros/s/AKfycbwlO2GDIcsGIC5QMMH4YSLLIxJF1gSh6_BiFxqHIXCmxQ6FLFrWroBJb5Fh03CUlyaszw/exec";   // URL der Apps-Script-Web-App (…/exec)
 const m = document.getElementById("m");
 const fmt = n => n == null || n === "" ? "–" : Math.round(Number(n)).toLocaleString("de-DE");
@@ -87,6 +92,7 @@ function renderGroup(live){
    <h1>${esc(s.mat)}</h1>
    <p class="meta">${esc(s.her)}${dmTxt(s.dm)}</p>
    ${temps(s)}
+   ${profBlock(s.her, s.mat)}
    ${live ? `<div class="card"><h2>${mine.length} Spule${mine.length === 1 ? "" : "n"} im Einsatz · ${kg.toLocaleString("de-DE", {maximumFractionDigits: 1})} kg</h2><div class="list">${mine.map(x => `<a href="?i=${encodeURIComponent(x.id)}"><i style="background:${hexOk(x.hex)}"></i><span>${esc(x.farbe)}<br><small style="color:var(--mut)">${esc(x.id)}</small></span><b>${fmt(x.rest)} g</b></a>`).join("") || "<p>Keine aktive Spule.</p>"}</div></div>` : ""}
    <a class="btn" href="s.html">Zum Filamentlager</a>`;
 }
@@ -118,6 +124,7 @@ function renderSpool(x, live, note){
     </details>
     <div id="msg">${note || ""}</div>
    </form>` : `<p class="small">Live-Daten sind gerade nicht erreichbar. Angezeigt werden die Daten vom Etikett.</p>`}
+   ${profBlock(x.her, x.mat)}
    <a class="btn" href="${APP_URL}#${encodeURIComponent(x.id)}" style="${live ? "background:none;color:var(--ink);border:1.5px solid var(--mut)" : ""}">Im Filamentlager öffnen</a>`;
   if (!live) return;
   let mode = "w";

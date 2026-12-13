@@ -1,0 +1,17 @@
+{
+    "filament_cost": [
+        "22.99"
+    ],
+    "filament_extruder_variant": [
+        "Direct Drive Standard",
+        "Direct Drive High Flow",
+        "Direct Drive E3D High Flow"
+    ],
+    "filament_settings_id": [
+        "Bambu PETG Translucent Manni"
+    ],
+    "from": "User",
+    "inherits": "Bambu PETG Translucent @BBL P2S 0.4 nozzle",
+    "name": "Bambu PETG Translucent Manni",
+    "version": "2.9.0.89"
+}

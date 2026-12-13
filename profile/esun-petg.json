@@ -1,0 +1,41 @@
+{
+    "enable_overhang_bridge_fan": [
+        "1"
+    ],
+    "fan_max_speed": [
+        "40"
+    ],
+    "fan_min_speed": [
+        "20"
+    ],
+    "filament_extruder_variant": [
+        "Direct Drive Standard",
+        "Direct Drive High Flow",
+        "Direct Drive E3D High Flow"
+    ],
+    "filament_max_volumetric_speed": [
+        "12",
+        "nil",
+        "nil"
+    ],
+    "filament_settings_id": [
+        "eSUN PETG Translucent funktional @Bambu Lab P2S 0.4 nozzle"
+    ],
+    "from": "User",
+    "inherits": "eSUN PETG Translucent @Bambu Lab P2S 0.4 nozzle",
+    "name": "eSUN PETG Translucent funktional @Bambu Lab P2S 0.4 nozzle",
+    "nozzle_temperature": [
+        "250",
+        "nil",
+        "nil"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "250",
+        "nil",
+        "nil"
+    ],
+    "overhang_fan_speed": [
+        "80"
+    ],
+    "version": "2.9.0.89"
+}
