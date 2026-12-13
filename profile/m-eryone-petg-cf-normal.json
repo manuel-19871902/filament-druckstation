@@ -40,7 +40,7 @@
         "nil"
     ],
     "layer_height": "0.20",
-    "name": "0.20 Eryone PETG-CF Normal (Manni)",
+    "name": "Eryone PETG-CF Normal 0.20mm (Manni)",
     "outer_wall_acceleration": [
         "2000",
         "nil",
@@ -61,7 +61,7 @@
         "Direct Drive High Flow",
         "Direct Drive E3D High Flow"
     ],
-    "print_settings_id": "0.20 Eryone PETG-CF Normal (Manni)",
+    "print_settings_id": "Eryone PETG-CF Normal 0.20mm (Manni)",
     "seam_position": "back",
     "skirt_loops": "3",
     "sparse_infill_density": "20%",

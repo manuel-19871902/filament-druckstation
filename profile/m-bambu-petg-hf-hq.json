@@ -12,7 +12,7 @@
         "nil",
         "nil"
     ],
-    "inherits": "0.20mm Standard @BBL P2S",
+    "inherits": "0.12mm High Quality @BBL P2S",
     "initial_layer_infill_speed": [
         "60",
         "nil",
@@ -40,7 +40,7 @@
         "nil"
     ],
     "layer_height": "0.12",
-    "name": "0.12 Bambu PETG HF HQ (Manni)",
+    "name": "Bambu PETG HF HQ 0.12mm (Manni)",
     "outer_wall_acceleration": [
         "2000",
         "nil",
@@ -61,7 +61,7 @@
         "Direct Drive High Flow",
         "Direct Drive E3D High Flow"
     ],
-    "print_settings_id": "0.12 Bambu PETG HF HQ (Manni)",
+    "print_settings_id": "Bambu PETG HF HQ 0.12mm (Manni)",
     "seam_position": "back",
     "skirt_loops": "3",
     "sparse_infill_density": "20%",

@@ -38,7 +38,7 @@
         "nil",
         "nil"
     ],
-    "name": "0.20 Transparent schnell (Manni)",
+    "name": "Transparent schnell 0.20mm (Manni)",
     "outer_wall_acceleration": [
         "1000",
         "nil",
@@ -59,7 +59,7 @@
         "Direct Drive High Flow",
         "Direct Drive E3D High Flow"
     ],
-    "print_settings_id": "0.20 Transparent schnell (Manni)",
+    "print_settings_id": "Transparent schnell 0.20mm (Manni)",
     "skeleton_infill_density": "100%",
     "skin_infill_density": "100%",
     "skirt_loops": "3",
