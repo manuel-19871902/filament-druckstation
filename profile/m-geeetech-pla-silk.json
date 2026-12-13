@@ -1,9 +1,11 @@
 {
+    "bottom_shell_layers": "3",
     "bridge_speed": [
         "40",
         "nil",
         "nil"
     ],
+    "brim_type": "auto_brim",
     "from": "User",
     "gap_infill_speed": [
         "60",
@@ -60,11 +62,14 @@
     ],
     "print_settings_id": "0.20 Geeetech PLA Silk (Manni)",
     "seam_position": "back",
+    "sparse_infill_density": "15%",
+    "sparse_infill_pattern": "grid",
     "sparse_infill_speed": [
         "120",
         "nil",
         "nil"
     ],
+    "top_shell_layers": "6",
     "top_surface_acceleration": [
         "2000",
         "nil",
@@ -75,5 +80,7 @@
         "nil",
         "nil"
     ],
-    "version": "2.9.0.89"
+    "version": "2.9.0.89",
+    "wall_loops": "3",
+    "wall_sequence": "inner wall/outer wall"
 }
