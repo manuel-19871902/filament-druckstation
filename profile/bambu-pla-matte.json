@@ -13,10 +13,10 @@
         "nil"
     ],
     "filament_settings_id": [
-        "Bambu PLA Matte Manni"
+        "Bambu PLA Matte 0.4"
     ],
     "from": "User",
     "inherits": "Bambu PLA Matte @BBL P2S",
-    "name": "Bambu PLA Matte Manni",
+    "name": "Bambu PLA Matte 0.4",
     "version": "2.9.0.89"
 }

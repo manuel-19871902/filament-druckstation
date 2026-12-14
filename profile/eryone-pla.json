@@ -282,7 +282,7 @@
         "none"
     ],
     "filament_settings_id": [
-        "Eryone ERY-001 PLA Basic @Bambu Lab P2S 0.4 nozzle"
+        "Eryone PLA Basic 0.4"
     ],
     "filament_shrink": [
         "100%"
@@ -369,7 +369,7 @@
         "0",
         "0"
     ],
-    "name": "Eryone ERY-001 PLA Basic @Bambu Lab P2S 0.4 nozzle",
+    "name": "Eryone PLA Basic 0.4",
     "no_slow_down_for_cooling_on_outwalls": [
         "0"
     ],

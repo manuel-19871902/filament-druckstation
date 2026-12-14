@@ -43,7 +43,7 @@
         "nil"
     ],
     "layer_height": "0.20",
-    "name": "Bambu PLA Matte Fuzzy Skin 0.20mm (Manni)",
+    "name": "Bambu PLA Matte - Fuzzy 0.20mm",
     "outer_wall_acceleration": [
         "2000",
         "nil",
@@ -64,7 +64,7 @@
         "Direct Drive High Flow",
         "Direct Drive E3D High Flow"
     ],
-    "print_settings_id": "Bambu PLA Matte Fuzzy Skin 0.20mm (Manni)",
+    "print_settings_id": "Bambu PLA Matte - Fuzzy 0.20mm",
     "seam_position": "aligned",
     "skirt_loops": "3",
     "sparse_infill_density": "15%",

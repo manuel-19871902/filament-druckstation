@@ -19,11 +19,11 @@
         "nil"
     ],
     "filament_settings_id": [
-        "eSUN PETG Translucent funktional @Bambu Lab P2S 0.4 nozzle"
+        "eSun PETG Translucent Funktional 0.4"
     ],
     "from": "User",
-    "inherits": "eSUN PETG Translucent @Bambu Lab P2S 0.4 nozzle",
-    "name": "eSUN PETG Translucent funktional @Bambu Lab P2S 0.4 nozzle",
+    "inherits": "eSun PETG Translucent 0.4",
+    "name": "eSun PETG Translucent Funktional 0.4",
     "nozzle_temperature": [
         "250",
         "nil",

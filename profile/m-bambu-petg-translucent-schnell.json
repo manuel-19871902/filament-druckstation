@@ -40,7 +40,7 @@
         "nil"
     ],
     "layer_height": "0.28",
-    "name": "Bambu PETG Translucent Schnell 0.28mm (Manni)",
+    "name": "Bambu PETG Translucent - Schnell 0.28mm",
     "outer_wall_acceleration": [
         "3000",
         "nil",
@@ -61,7 +61,7 @@
         "Direct Drive High Flow",
         "Direct Drive E3D High Flow"
     ],
-    "print_settings_id": "Bambu PETG Translucent Schnell 0.28mm (Manni)",
+    "print_settings_id": "Bambu PETG Translucent - Schnell 0.28mm",
     "seam_position": "back",
     "skirt_loops": "3",
     "sparse_infill_density": "15%",

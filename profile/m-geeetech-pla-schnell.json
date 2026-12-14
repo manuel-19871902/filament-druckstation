@@ -40,7 +40,7 @@
         "nil"
     ],
     "layer_height": "0.28",
-    "name": "Geeetech PLA Schnell 0.28mm (Manni)",
+    "name": "Geeetech PLA Basic - Schnell 0.28mm",
     "outer_wall_acceleration": [
         "4000",
         "nil",
@@ -61,7 +61,7 @@
         "Direct Drive High Flow",
         "Direct Drive E3D High Flow"
     ],
-    "print_settings_id": "Geeetech PLA Schnell 0.28mm (Manni)",
+    "print_settings_id": "Geeetech PLA Basic - Schnell 0.28mm",
     "seam_position": "aligned",
     "skirt_loops": "3",
     "sparse_infill_density": "10%",

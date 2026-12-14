@@ -282,7 +282,7 @@
         "none"
     ],
     "filament_settings_id": [
-        "Geeetech GEE-003 PLA Matte @Bambu Lab P2S 0.4 nozzle"
+        "Geeetech PLA Matte 0.4"
     ],
     "filament_shrink": [
         "100%"
@@ -369,7 +369,7 @@
         "0",
         "0"
     ],
-    "name": "Geeetech GEE-003 PLA Matte @Bambu Lab P2S 0.4 nozzle",
+    "name": "Geeetech PLA Matte 0.4",
     "no_slow_down_for_cooling_on_outwalls": [
         "0"
     ],

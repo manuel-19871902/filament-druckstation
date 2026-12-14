@@ -302,7 +302,7 @@
         "none"
     ],
     "filament_settings_id": [
-        "Eryone PETG-CF ERY-021 @Bambu Lab P2S 0.4 nozzle"
+        "Eryone PETG-CF 0.4"
     ],
     "filament_shrink": [
         "100%"
@@ -395,7 +395,7 @@
         "0",
         "0"
     ],
-    "name": "Eryone PETG-CF ERY-021 @Bambu Lab P2S 0.4 nozzle",
+    "name": "Eryone PETG-CF 0.4",
     "no_slow_down_for_cooling_on_outwalls": [
         "0"
     ],

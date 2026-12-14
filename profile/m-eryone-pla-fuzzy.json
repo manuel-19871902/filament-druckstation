@@ -43,7 +43,7 @@
         "nil"
     ],
     "layer_height": "0.20",
-    "name": "Eryone PLA & PLA+ Fuzzy Skin 0.20mm (Manni)",
+    "name": "Eryone PLA Basic - Fuzzy 0.20mm",
     "outer_wall_acceleration": [
         "2000",
         "nil",
@@ -64,7 +64,7 @@
         "Direct Drive High Flow",
         "Direct Drive E3D High Flow"
     ],
-    "print_settings_id": "Eryone PLA & PLA+ Fuzzy Skin 0.20mm (Manni)",
+    "print_settings_id": "Eryone PLA Basic - Fuzzy 0.20mm",
     "seam_position": "aligned",
     "skirt_loops": "3",
     "sparse_infill_density": "15%",

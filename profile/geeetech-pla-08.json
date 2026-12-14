@@ -344,7 +344,7 @@
         "none"
     ],
     "filament_settings_id": [
-        "Geeetech GEE-001 PLA Basic @Bambu Lab P2S 0.8 nozzle"
+        "Geeetech PLA Basic 0.8"
     ],
     "filament_shrink": [
         "100%"
@@ -446,7 +446,7 @@
     "min_temperature_when_ec": [
         "-1"
     ],
-    "name": "Geeetech GEE-001 PLA Basic @Bambu Lab P2S 0.8 nozzle",
+    "name": "Geeetech PLA Basic 0.8",
     "no_slow_down_for_cooling_on_outwalls": [
         "0"
     ],

@@ -362,7 +362,7 @@
         "none"
     ],
     "filament_settings_id": [
-        "eSUN PETG Translucent @Bambu Lab P2S 0.4 nozzle"
+        "eSun PETG Translucent 0.4"
     ],
     "filament_shrink": [
         "100%"
@@ -469,7 +469,7 @@
     "min_temperature_when_ec": [
         "-1"
     ],
-    "name": "eSUN PETG Translucent @Bambu Lab P2S 0.4 nozzle",
+    "name": "eSun PETG Translucent 0.4",
     "no_slow_down_for_cooling_on_outwalls": [
         "0"
     ],

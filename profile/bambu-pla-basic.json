@@ -13,10 +13,10 @@
         "nil"
     ],
     "filament_settings_id": [
-        "Bambu PLA Basic Manni"
+        "Bambu PLA Basic 0.4"
     ],
     "from": "User",
     "inherits": "Bambu PLA Basic @BBL P2S",
-    "name": "Bambu PLA Basic Manni",
+    "name": "Bambu PLA Basic 0.4",
     "version": "2.9.0.89"
 }

@@ -31,7 +31,7 @@
         "nil"
     ],
     "filament_settings_id": [
-        "Bambu PETG Transparent Glasoptik"
+        "Bambu PETG Glasoptik 0.4"
     ],
     "filament_z_hop": [
         "0.4",
@@ -40,7 +40,7 @@
     ],
     "from": "User",
     "inherits": "Bambu PETG Basic @BBL P2S 0.4 nozzle",
-    "name": "Bambu PETG Transparent Glasoptik",
+    "name": "Bambu PETG Glasoptik 0.4",
     "nozzle_temperature": [
         "265",
         "nil",

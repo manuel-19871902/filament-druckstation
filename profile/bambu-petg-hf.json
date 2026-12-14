@@ -13,11 +13,11 @@
         "nil"
     ],
     "filament_settings_id": [
-        "Bambu PETG HF Manni"
+        "Bambu PETG HF 0.4"
     ],
     "from": "User",
     "inherits": "Bambu PETG HF @BBL P2S 0.4 nozzle",
-    "name": "Bambu PETG HF Manni",
+    "name": "Bambu PETG HF 0.4",
     "nozzle_temperature": [
         "250",
         "nil",

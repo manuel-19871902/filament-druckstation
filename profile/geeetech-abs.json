@@ -321,7 +321,7 @@
         "none"
     ],
     "filament_settings_id": [
-        "Geeetech GEE-009 ABS + @Bambu Lab P2S 0.4 nozzle"
+        "Geeetech ABS+ 0.4"
     ],
     "filament_shrink": [
         "100%"
@@ -423,7 +423,7 @@
     "min_temperature_when_ec": [
         "-1"
     ],
-    "name": "Geeetech GEE-009 ABS + @Bambu Lab P2S 0.4 nozzle",
+    "name": "Geeetech ABS+ 0.4",
     "no_slow_down_for_cooling_on_outwalls": [
         "0"
     ],
