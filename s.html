@@ -68,6 +68,8 @@ const PROF = {"Bambu Lab|PLA Basic":[["bambu-pla-basic","Bambu PLA Basic Manni"]
  "Geeetech|PLA":[["geeetech-pla","0,4 mm"],["geeetech-pla-02","0,2 mm"],["geeetech-pla-08","0,8 mm"]],"Geeetech|PLA Silk":[["geeetech-pla-silk","GEE-002 PLA Silk"]],"Geeetech|PLA Silk Dual":[["geeetech-pla-silk","GEE-002 PLA Silk"]],"Geeetech|PLA Matte":[["geeetech-pla-matte","GEE-003 PLA Matte"]],"Geeetech|PLA Wood":[["geeetech-pla-wood","GEE-012 PLA Wood"]],"Geeetech|PETG":[["geeetech-petg","GEE-007 PETG"]],"Geeetech|ABS+":[["geeetech-abs","0,4 mm"],["geeetech-abs-08","0,8 mm"]],
  "Eryone|PLA":[["eryone-pla","ERY-001 PLA"]],"Eryone|PLA+":[["eryone-pla","ERY-001 PLA"]],"Eryone|PETG-CF":[["eryone-petg-cf","ERY-021 PETG-CF"]],
  "eSun|PETG":[["esun-petg-klar","Basis „klar“ (zuerst importieren)"],["esun-petg","„funktional“ mit Lüfter"]]};
+const SHOP = {"Bambu Lab|PLA Basic": "https://eu.store.bambulab.com/products/pla-basic-filament", "Bambu Lab|PLA Matte": "https://eu.store.bambulab.com/products/pla-matte", "Bambu Lab|PETG HF": "https://eu.store.bambulab.com/products/petg-hf", "Bambu Lab|PETG Translucent": "https://eu.store.bambulab.com/products/petg-translucent", "Geeetech|PLA": "https://www.geeetech.com/products/pla-3d-printer-filament-1-75mm-1kg-roll", "Geeetech|PLA Silk": "https://www.geeetech.com/products/pla-silk-3d-printer-filament-1-75mm-1kg-roll", "Geeetech|PLA Silk Dual": "https://www.geeetech.com/products/pla-silk-dual-3d-printer-filament-1-75mm-1kg-roll", "Geeetech|PLA Matte": "https://www.geeetech.com/products/pla-matte-3d-printer-filament-1-75mm-1kg-roll", "Geeetech|PLA Wood": "https://www.geeetech.com/products/pla-wood-3d-printer-filament-1-75mm-1kg-roll", "Geeetech|PETG": "https://www.geeetech.com/products/petg-3d-printer-filament-1-75mm-1kg-roll", "Geeetech|ABS+": "https://www.geeetech.com/products/abs-3d-printer-filament-1-75mm-1kg-roll", "Eryone|PLA": "https://de.eryone3d.com/en/products/3d-printer-pla-filament", "Eryone|PLA+": "https://de.eryone3d.com/products/pla", "Eryone|PETG-CF": "https://de.eryone3d.com/products/carbon-fiber-petg-filament", "eSun|PETG": "https://esun3dstoreeu.com/products/petg"};
+const shopBtn = (her, mat) => SHOP[her + "|" + mat] ? `<a class="btn" href="${SHOP[her + "|" + mat]}" target="_blank" rel="noopener" style="background:none;color:var(--ink);border:1.5px solid var(--mut)">Produktseite bei ${esc(her)} ↗</a>` : "";
 const PC = {klar:["p-petg-klar","0.08 PETG Klar (Glasoptik)"],trans:["p-transparent","0.20 Transparent schnell"],voll:["p-vollmaterial","0.20 Vollmaterial (100 % Infill)"]};
 const MP = {"Bambu Lab|PLA Basic":"m-bambu-pla-basic","Bambu Lab|PLA Matte":"m-bambu-pla-matte","Bambu Lab|PETG HF":"m-bambu-petg-hf","Bambu Lab|PETG Translucent":"m-bambu-petg-translucent","Geeetech|PLA":"m-geeetech-pla","Geeetech|PLA Silk":"m-geeetech-pla-silk","Geeetech|PLA Silk Dual":"m-geeetech-pla-silk","Geeetech|PLA Matte":"m-geeetech-pla-matte","Geeetech|PLA Wood":"m-geeetech-pla-wood","Geeetech|PETG":"m-geeetech-petg","Geeetech|ABS+":"m-geeetech-abs","Eryone|PLA":"m-eryone-pla","Eryone|PLA+":"m-eryone-pla","Eryone|PETG-CF":"m-eryone-petg-cf","eSun|PETG":"m-esun-petg"};
 const PROCS = (her, mat) => { const m = MP[her + "|" + mat], l = m ? [[m + "-schnell", "Schnell · 0,28 mm"], [m + "-normal", "Normal · 0,20 mm (empfohlen)"], [m + "-hq", "High Quality · 0,12 mm"], [m + "-fuzzy", "Fuzzy Skin · 0,20 mm"]] : [];
@@ -99,6 +101,7 @@ function renderGroup(live){
    <p class="meta">${esc(s.her)}${dmTxt(s.dm)}</p>
    ${temps(s)}
    ${profBlock(s.her, s.mat)}
+   ${shopBtn(s.her, s.mat)}
    ${live ? `<div class="card"><h2>${mine.length} Spule${mine.length === 1 ? "" : "n"} im Einsatz · ${kg.toLocaleString("de-DE", {maximumFractionDigits: 1})} kg</h2><div class="list">${mine.map(x => `<a href="?i=${encodeURIComponent(x.id)}"><i style="background:${hexOk(x.hex)}"></i><span>${esc(x.farbe)}<br><small style="color:var(--mut)">${esc(x.id)}</small></span><b>${fmt(x.rest)} g</b></a>`).join("") || "<p>Keine aktive Spule.</p>"}</div></div>` : ""}
    <a class="btn" href="s.html">Zum Filamentlager</a>`;
 }
@@ -131,6 +134,7 @@ function renderSpool(x, live, note){
     <div id="msg">${note || ""}</div>
    </form>` : `<p class="small">Live-Daten sind gerade nicht erreichbar. Angezeigt werden die Daten vom Etikett.</p>`}
    ${profBlock(x.her, x.mat)}
+   ${shopBtn(x.her, x.mat)}
    <a class="btn" href="${APP_URL}#${encodeURIComponent(x.id)}" style="${live ? "background:none;color:var(--ink);border:1.5px solid var(--mut)" : ""}">Im Filamentlager öffnen</a>`;
   if (!live) return;
   let mode = "w";
