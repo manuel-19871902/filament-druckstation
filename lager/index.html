@@ -15,7 +15,7 @@ button,input,select{font:inherit;color:inherit}
 header{display:flex;align-items:center;gap:18px;padding:14px 22px;border-bottom:1px solid var(--line)}
 header h1{font-stretch:115%;font-weight:800;font-size:26px;margin:0;white-space:nowrap}
 .stats{display:flex;gap:10px;margin-left:auto;overflow-x:auto}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;white-space:nowrap}.stat b{font-stretch:112%;font-size:19px;margin-right:6px}.stat span{color:var(--mut);font-size:13px}.stat.alert b{color:var(--red)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;white-space:nowrap}.stat b{font-stretch:112%;font-size:19px;margin-right:6px}.stat span{color:var(--mut);font-size:13px}.stat.alert b{color:var(--red)}button.stat{font:inherit;color:inherit;cursor:pointer;text-align:left}button.stat.on{border-color:var(--ink);background:var(--panel)}
 .icon{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none;cursor:pointer}
 main{display:grid;grid-template-columns:minmax(330px,400px) 1fr;min-height:0}
 .side{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0}
@@ -62,7 +62,7 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:0}dt{c
 .back{display:none}
 dialog{border:0;border-radius:20px;padding:24px;background:var(--card);color:var(--ink);width:min(380px,90vw)}dialog::backdrop{background:#0008}
 dialog input{width:100%;min-height:52px;font-size:22px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;margin:10px 0 14px}
-@media (max-width:700px){main{grid-template-columns:1fr}.side{border:0}.detail{position:fixed;inset:0;background:var(--bg);z-index:5;padding-top:calc(16px + env(safe-area-inset-top));transform:translateX(100%);transition:transform .25s}.detail.open{transform:none}.back{display:inline-flex;margin-bottom:12px}.stats .stat:nth-child(n+3){display:none}.dwrap{grid-template-columns:1fr}.hero{position:static;max-width:320px;margin:0 auto}}
+@media (max-width:700px){main{grid-template-columns:1fr}.side{border:0}.detail{position:fixed;inset:0;background:var(--bg);z-index:5;padding-top:calc(16px + env(safe-area-inset-top));transform:translateX(100%);transition:transform .25s}.detail.open{transform:none}.back{display:inline-flex;margin-bottom:12px}.stats .stat:nth-child(2),.stats .stat:nth-child(4){display:none}.dwrap{grid-template-columns:1fr}.hero{position:static;max-width:320px;margin:0 auto}}
 @media (max-width:1100px) and (min-width:701px){main{grid-template-columns:minmax(300px,340px) 1fr}.detail{padding:22px 22px 60px}.dwrap{grid-template-columns:1fr}.hero{position:static;max-width:260px}h2.title{font-size:34px}}
 </style></head><body>
 <div class="app">
@@ -148,7 +148,7 @@ function filtered(){
 }
 function render(){
   const act = all.filter(x => x.status !== "Leer"), kg = act.reduce((a, x) => a + (num(x.rest) || 0), 0) / 1000, low = act.filter(x => (pctOf(x) ?? 1) < .2).length;
-  $("#stats").innerHTML = `<div class="stat"><b>${act.length}</b><span>Spulen</span></div><div class="stat"><b>${kg.toLocaleString("de-DE", {maximumFractionDigits: 1})} kg</b><span>übrig</span></div><div class="stat ${low ? "alert" : ""}"><b>${low}</b><span>fast leer</span></div><div class="stat"><b>${loadedAt ? new Date(loadedAt).toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"}) : "–"}</b><span>Stand</span></div>`;
+  $("#stats").innerHTML = `<button class="stat ${state.st === "aktiv" ? "on" : ""}" data-st="aktiv" title="Alle Spulen im Einsatz zeigen"><b>${act.length}</b><span>Spulen</span></button><div class="stat"><b>${kg.toLocaleString("de-DE", {maximumFractionDigits: 1})} kg</b><span>übrig</span></div><button class="stat ${low ? "alert" : ""} ${state.st === "low" ? "on" : ""}" data-st="low" title="Fast leere Spulen zeigen"><b>${low}</b><span>fast leer</span></button><div class="stat"><b>${loadedAt ? new Date(loadedAt).toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"}) : "–"}</b><span>Stand</span></div>`;
   const hers = [...new Set(all.map(x => x.her))].sort(); const hs = $("#her"); if (hs.options.length !== hers.length + 1) hs.innerHTML = `<option value="">Alle Hersteller</option>` + hers.map(h => `<option>${esc(h)}</option>`).join(""); hs.value = state.her;
   const mats = [...new Set(all.filter(x => !state.her || x.her === state.her).map(x => x.mat))].sort((a, b) => a.localeCompare(b, "de"));
   if (matF && !mats.includes(matF)) matF = "";
@@ -217,6 +217,7 @@ async function save(x, params, ok){
 }
 $("#q").oninput = e => { state.q = e.target.value; render(); };
 $("#st").onchange = e => { state.st = e.target.value; render(); };
+$("#stats").onclick = e => { const b = e.target.closest("[data-st]"); if (!b) return; state.st = (b.dataset.st === "low" && state.st === "low") ? "aktiv" : b.dataset.st; $("#st").value = state.st; render(); };
 $("#her").onchange = e => { state.her = e.target.value; render(); };
 $("#chips").onclick = e => { const b = e.target.closest("[data-m]"); if (b) { matF = b.dataset.m; render(); } };
 $("#list").onclick = e => { const b = e.target.closest("[data-id]"); if (!b) return; sel = b.dataset.id; history.replaceState(null, "", "#" + encodeURIComponent(sel)); render(); const x = all.find(y => y.id === sel); if (x) renderDetail(x); };
