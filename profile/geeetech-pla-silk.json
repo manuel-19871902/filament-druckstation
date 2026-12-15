@@ -428,12 +428,12 @@
         "0"
     ],
     "nozzle_temperature": [
-        "220",
-        "220"
+        "215",
+        "215"
     ],
     "nozzle_temperature_initial_layer": [
-        "225",
-        "220"
+        "220",
+        "215"
     ],
     "nozzle_temperature_range_high": [
         "225"
