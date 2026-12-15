@@ -16,7 +16,7 @@ header{display:flex;align-items:center;gap:18px;padding:14px 22px;border-bottom:
 header h1{font-stretch:115%;font-weight:800;font-size:26px;margin:0;white-space:nowrap}
 .stats{display:flex;gap:10px;margin-left:auto;overflow-x:auto}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;white-space:nowrap}.stat b{font-stretch:112%;font-size:19px;margin-right:6px}.stat span{color:var(--mut);font-size:13px}.stat.alert b{color:var(--red)}button.stat{font:inherit;color:inherit;cursor:pointer;text-align:left}button.stat.on{border-color:var(--ink);background:var(--panel)}
-.icon{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none;cursor:pointer}
+.alt{font-size:13px;color:var(--mut);text-decoration:underline;white-space:nowrap}.icon{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none;cursor:pointer}
 main{display:grid;grid-template-columns:minmax(330px,400px) 1fr;min-height:0}
 .side{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0}
 .filters{padding:14px 16px 8px;display:grid;gap:10px}
@@ -62,11 +62,11 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:0}dt{c
 .back{display:none}
 dialog{border:0;border-radius:20px;padding:24px;background:var(--card);color:var(--ink);width:min(380px,90vw)}dialog::backdrop{background:#0008}
 dialog input{width:100%;min-height:52px;font-size:22px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;margin:10px 0 14px}
-@media (max-width:700px){main{grid-template-columns:1fr}.side{border:0}.detail{position:fixed;inset:0;background:var(--bg);z-index:5;padding-top:calc(16px + env(safe-area-inset-top));transform:translateX(100%);transition:transform .25s}.detail.open{transform:none}.back{display:inline-flex;margin-bottom:12px}.stats .stat:nth-child(2),.stats .stat:nth-child(4){display:none}.dwrap{grid-template-columns:1fr}.hero{position:static;max-width:320px;margin:0 auto}}
+@media (max-width:700px){main{grid-template-columns:1fr}.side{border:0}.detail{position:fixed;inset:0;background:var(--bg);z-index:5;padding-top:calc(16px + env(safe-area-inset-top));transform:translateX(100%);transition:transform .25s}.detail.open{transform:none}.back{display:inline-flex;margin-bottom:12px}.alt{display:none}.stats .stat:nth-child(2),.stats .stat:nth-child(4){display:none}.dwrap{grid-template-columns:1fr}.hero{position:static;max-width:320px;margin:0 auto}}
 @media (max-width:1100px) and (min-width:701px){main{grid-template-columns:minmax(300px,340px) 1fr}.detail{padding:22px 22px 60px}.dwrap{grid-template-columns:1fr}.hero{position:static;max-width:260px}h2.title{font-size:34px}}
 </style></head><body>
 <div class="app">
- <header><h1>Filamentlager</h1><div class="stats" id="stats"></div><button class="icon" id="reload" aria-label="Neu laden" title="Neu laden"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></header>
+ <header><h1>Filamentlager</h1><div class="stats" id="stats"></div><a class="alt" href="ruhig.html">Ruhiges Design</a><button class="icon" id="reload" aria-label="Neu laden" title="Neu laden"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></header>
  <main>
   <section class="side">
    <div class="filters">

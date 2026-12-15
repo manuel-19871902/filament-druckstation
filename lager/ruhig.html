@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Filamentlager · Ruhig</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Filament">
+<meta name="theme-color" content="#121212">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f8,#0e0e10);--card:light-dark(#fff,#18181b);--ink:light-dark(#1c1c1e,#ececee);--mut:light-dark(#8a8a8e,#8e8e93);--line:light-dark(#ececee,#242428);--panel:light-dark(#efeff1,#202024);--acc:light-dark(#0a6cff,#4c9bff);--red:#e5483d}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-rows:auto 1fr;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:14px;padding:16px 24px 12px}
+header h1{font-weight:650;font-size:20px;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.stats{display:flex;gap:2px;margin-left:auto;overflow-x:auto;align-items:center}
+.stat{background:none;border:0;border-radius:99px;padding:5px 10px;white-space:nowrap;color:var(--mut);font-size:13px}.stat b{font-weight:600;color:var(--ink);font-size:14px;margin-right:4px}.stat span{font-size:13px}
+.stat+.stat::before{content:"";}
+.stat.alert{background:color-mix(in srgb,var(--red) 12%,transparent)}.stat.alert b,.stat.alert span{color:var(--red)}
+button.stat{cursor:pointer}button.stat.on{background:var(--ink)}button.stat.on b,button.stat.on span{color:var(--bg)}
+.stats .stat:last-child{display:none}
+.icon{width:36px;height:36px;border-radius:99px;border:0;background:var(--panel);display:grid;place-items:center;flex:none;cursor:pointer}.icon svg{width:18px;height:18px}
+.alt{font-size:12px;color:var(--mut);text-decoration:none;white-space:nowrap}
+main{display:grid;grid-template-columns:minmax(320px,380px) 1fr;min-height:0}
+.side{display:flex;flex-direction:column;min-height:0;background:var(--card);margin:0 0 0 16px;border-radius:18px 18px 0 0}
+.filters{padding:14px 14px 6px;display:grid;gap:8px}
+.search{width:100%;min-height:40px;border-radius:10px;border:0;background:var(--panel);padding:0 12px;font-size:15px;outline:none}
+.search:focus{box-shadow:0 0 0 2px var(--acc)}
+.row{display:flex;gap:8px}.row select{flex:1;min-height:34px;border-radius:9px;border:0;background:var(--panel);padding:0 8px;font-size:13px;color:var(--mut)}
+.chips{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chip{flex:none;border:0;background:none;border-radius:99px;padding:5px 10px;white-space:nowrap;font-size:13px;color:var(--mut);cursor:pointer}.chip[aria-pressed=true]{background:var(--panel);color:var(--ink);font-weight:600}
+.list{overflow-y:auto;padding:0 6px 30px;-webkit-overflow-scrolling:touch}
+.grp{position:sticky;top:0;background:var(--card);padding:14px 10px 4px;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);display:flex;justify-content:space-between;z-index:1}.grp span{font-weight:400;text-transform:none;letter-spacing:0}
+.item{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:9px 10px;border-radius:10px;cursor:pointer;width:100%;border:0;background:none;text-align:left}
+.item:hover{background:var(--panel)}.item[aria-current=true]{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.dot{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 22%,transparent)}
+.item .t{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item .s{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .r{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}.item .r small{display:block;color:var(--mut);font-size:11px}
+.mini{display:none}.low .r{color:var(--red)}
+.empty .t{text-decoration:line-through;opacity:.5}
+.detail{overflow-y:auto;padding:8px 32px 60px;-webkit-overflow-scrolling:touch}
+.dwrap{display:grid;grid-template-columns:minmax(160px,220px) 1fr;gap:32px;align-items:start;max-width:980px}
+.hero{border-radius:20px;padding:18px;display:grid;place-items:center;position:sticky;top:0;background:none!important}.hero svg{width:100%;height:auto}
+.idl{color:var(--mut);font-size:13px;margin:0 0 2px}
+h2.title{font-weight:650;font-size:30px;letter-spacing:-.02em;line-height:1.1;margin:0}
+.meta{color:var(--mut);margin:6px 0 18px;font-size:14px}
+.temps{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:14px;overflow:hidden}.temp{background:var(--card);padding:12px 16px}.temp b{display:block;font-weight:600;font-size:24px;white-space:nowrap}.temp span{font-size:12px;color:var(--mut)}
+.rest{margin:20px 0 4px}.rest b{font-weight:600;font-size:22px}.rest span{color:var(--mut);margin-left:8px;font-size:13px}
+.bar{height:6px;border-radius:3px;background:var(--panel);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--acc)}.bar.low i{background:var(--red)}
+.card{background:var(--card);border:0;border-radius:16px;padding:18px;margin-top:16px}
+.card h3{margin:0 0 12px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--panel);border-radius:10px;padding:3px;margin-bottom:12px}
+.seg button{min-height:34px;border:0;border-radius:8px;background:none;font-size:13px;cursor:pointer;color:var(--mut)}.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px #0000001f}
+.big{display:flex;gap:8px;align-items:stretch}.big input{flex:1;min-height:52px;font-size:24px;font-weight:600;padding:0 14px;border-radius:12px;border:0;background:var(--panel);outline:none}.big input:focus{box-shadow:0 0 0 2px var(--acc)}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--panel);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--acc);color:#fff}
+.btn:disabled{opacity:.45}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.quick .chip{background:var(--panel);color:var(--ink);padding:7px 12px}
+.calc{min-height:22px;margin:10px 0 0;font-size:14px;color:var(--mut)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:0;font-size:14px}dt{color:var(--mut)}dd{margin:0}
+.pl a{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;font-size:14px}.pl a:last-of-type{border:0}.pl a b{color:var(--acc);font-weight:500}
+.pl p{margin:10px 0 0;font-size:12px;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:500;font-size:14px;z-index:9;max-width:90vw}
+.toast.err{background:var(--red);color:#fff}
+.ph{display:grid;place-items:center;height:100%;color:var(--mut);text-align:center}
+.back{display:none}
+dialog{border:0;border-radius:18px;padding:22px;background:var(--card);color:var(--ink);width:min(360px,90vw)}dialog::backdrop{background:#0006}
+dialog input{width:100%;min-height:48px;font-size:20px;border-radius:12px;border:0;background:var(--panel);padding:0 14px;margin:10px 0 14px}
+@media (max-width:700px){header{padding:12px 16px 8px}main{grid-template-columns:1fr}.side{margin:0;border-radius:0}.detail{position:fixed;inset:0;background:var(--bg);z-index:5;padding:calc(16px + env(safe-area-inset-top)) 18px 60px;transform:translateX(100%);transition:transform .25s}.detail.open{transform:none}.back{display:inline-flex;margin-bottom:12px}.stats .stat:nth-child(2){display:none}.dwrap{grid-template-columns:1fr}.hero{position:static;max-width:200px;margin:0 auto}.alt{display:none}}
+@media (max-width:1100px) and (min-width:701px){main{grid-template-columns:minmax(290px,330px) 1fr}.detail{padding:8px 22px 60px}.dwrap{grid-template-columns:1fr}.hero{position:static;max-width:180px}}
+</style></head><body>
+<div class="app">
+ <header><h1>Filamentlager</h1><div class="stats" id="stats"></div><a class="alt" href="./">Klassisch</a><button class="icon" id="reload" aria-label="Neu laden" title="Neu laden"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></header>
+ <main>
+  <section class="side">
+   <div class="filters">
+    <input class="search" id="q" type="search" placeholder="Suchen: Farbe, Material, Nummer, Ort …" autocomplete="off">
+    <div class="row"><select id="st" aria-label="Status"><option value="aktiv">Im Einsatz</option><option value="low">Fast leer (unter 20 %)</option><option value="Neu">Neu</option><option value="alle">Alle inkl. leer</option><option value="Leer">Nur leere</option></select>
+     <select id="her" aria-label="Hersteller"><option value="">Alle Hersteller</option></select></div>
+    <div class="chips" id="chips"></div>
+   </div>
+   <div class="list" id="list"><p class="ph" style="padding:30px">Lade Bestand …</p></div>
+  </section>
+  <section class="detail" id="detail"><div class="ph">Wähle links eine Spule aus.</div></section>
+ </main>
+</div>
+<dialog id="pinDlg"><form method="dialog" id="pinForm"><h3 style="margin:0">PIN eingeben</h3><p style="color:var(--mut);margin:6px 0 0">Wird auf diesem Gerät gespeichert.</p><input id="pinIn" type="password" inputmode="numeric" autocomplete="current-password" required><div class="acts" style="margin:0"><button class="btn pri" value="ok">OK</button><button class="btn" value="cancel" formnovalidate>Abbrechen</button></div></form></dialog>
+<script>
+{
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hexOk = h => /^#[0-9a-f]{6}$/i.test(h || "") ? h : "#9a9a9a";
+const pct = s => s.netto ? Math.max(0, Math.min(1, (s.rest ?? 0) / s.netto)) : null;
+function spoolSvg(s, size){
+  const c = hexOk(s.hex), p = pct(s) ?? 0, empty = s.status === "Leer";
+  const rIn = 30, rMax = 88, rF = empty ? rIn : rIn + (rMax - rIn) * Math.max(p, .04);
+  const lines = []; for (let r = rIn + 5; r < rF; r += 5) lines.push(`<circle cx="100" cy="100" r="${r}" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="1"/>`);
+  return `<svg viewBox="0 0 200 200" width="${size||""}" role="img" aria-label="Spule ${esc(s.farbe)}, ${p!=null?Math.round(p*100):"?"} % übrig">
+   <ellipse cx="106" cy="190" rx="78" ry="8" fill="#000" opacity=".12"/>
+   <circle cx="100" cy="100" r="96" fill="#2b2b2b"/>
+   <circle cx="100" cy="100" r="96" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2" stroke-dasharray="120 500" transform="rotate(200 100 100)"/>
+   <circle cx="100" cy="100" r="91" fill="#3a3a3a"/>
+   <circle cx="100" cy="100" r="${rF}" fill="${c}"/>
+   ${lines.join("")}
+   <path d="M ${100 - rF*.7} ${100 - rF*.7} A ${rF} ${rF} 0 0 1 ${100 + rF*.7} ${100 - rF*.7}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+   <circle cx="100" cy="100" r="${rIn}" fill="#2b2b2b"/>
+   <circle cx="100" cy="100" r="${rIn-4}" fill="#4a4a4a"/>
+   <circle cx="100" cy="100" r="11" fill="var(--bg)"/>
+   ${[0,120,240].map(a => `<circle cx="${100+19*Math.cos(a*Math.PI/180)}" cy="${100+19*Math.sin(a*Math.PI/180)}" r="4" fill="var(--bg)"/>`).join("")}
+  </svg>`;
+}
+
+
+const PROF = {"Bambu Lab|PLA Basic": [["bambu-pla-basic", "Bambu PLA Basic 0.4"]], "Bambu Lab|PLA Matte": [["bambu-pla-matte", "Bambu PLA Matte 0.4"]], "Bambu Lab|PETG HF": [["bambu-petg-hf", "Bambu PETG HF 0.4"]], "Bambu Lab|PETG Translucent": [["bambu-petg-translucent", "Bambu PETG Translucent 0.4"], ["bambu-petg-glasoptik", "Bambu PETG Glasoptik 0.4"]], "Geeetech|PLA": [["geeetech-pla", "Geeetech PLA Basic 0.4"], ["geeetech-pla-02", "Geeetech PLA Basic 0.2"], ["geeetech-pla-08", "Geeetech PLA Basic 0.8"]], "Geeetech|PLA Silk": [["geeetech-pla-silk", "Geeetech PLA Silk 0.4"]], "Geeetech|PLA Silk Dual": [["geeetech-pla-silk", "Geeetech PLA Silk 0.4"]], "Geeetech|PLA Matte": [["geeetech-pla-matte", "Geeetech PLA Matte 0.4"]], "Geeetech|PLA Wood": [["geeetech-pla-wood", "Geeetech PLA Wood 0.4"]], "Geeetech|PETG": [["geeetech-petg", "Geeetech PETG Basic 0.4"]], "Geeetech|ABS+": [["geeetech-abs", "Geeetech ABS+ 0.4"], ["geeetech-abs-08", "Geeetech ABS+ 0.8"]], "Eryone|PLA": [["eryone-pla", "Eryone PLA Basic 0.4"]], "Eryone|PLA+": [["eryone-pla", "Eryone PLA Basic 0.4"]], "Eryone|PETG-CF": [["eryone-petg-cf", "Eryone PETG-CF 0.4"]], "eSun|PETG": [["esun-petg-klar", "eSun PETG Translucent 0.4"], ["esun-petg", "eSun PETG Translucent Funktional 0.4"]]};
+const SHOP = {"Bambu Lab|PLA Basic": "https://eu.store.bambulab.com/products/pla-basic-filament", "Bambu Lab|PLA Matte": "https://eu.store.bambulab.com/products/pla-matte", "Bambu Lab|PETG HF": "https://eu.store.bambulab.com/products/petg-hf", "Bambu Lab|PETG Translucent": "https://eu.store.bambulab.com/products/petg-translucent", "Geeetech|PLA": "https://www.geeetech.com/products/pla-3d-printer-filament-1-75mm-1kg-roll", "Geeetech|PLA Silk": "https://www.geeetech.com/products/pla-silk-3d-printer-filament-1-75mm-1kg-roll", "Geeetech|PLA Silk Dual": "https://www.geeetech.com/products/pla-silk-dual-3d-printer-filament-1-75mm-1kg-roll", "Geeetech|PLA Matte": "https://www.geeetech.com/products/pla-matte-3d-printer-filament-1-75mm-1kg-roll", "Geeetech|PLA Wood": "https://www.geeetech.com/products/pla-wood-3d-printer-filament-1-75mm-1kg-roll", "Geeetech|PETG": "https://www.geeetech.com/products/petg-3d-printer-filament-1-75mm-1kg-roll", "Geeetech|ABS+": "https://www.geeetech.com/products/abs-3d-printer-filament-1-75mm-1kg-roll", "Eryone|PLA": "https://de.eryone3d.com/en/products/3d-printer-pla-filament", "Eryone|PLA+": "https://de.eryone3d.com/products/pla", "Eryone|PETG-CF": "https://de.eryone3d.com/products/carbon-fiber-petg-filament", "eSun|PETG": "https://esun3dstoreeu.com/products/petg"};
+const PC = {klar:["p-petg-klar","0.08 PETG Klar (Glasoptik)"],trans:["p-transparent","0.20 Transparent schnell"],voll:["p-vollmaterial","0.20 Vollmaterial (100 % Infill)"]};
+const MP = {"Bambu Lab|PLA Basic":"m-bambu-pla-basic","Bambu Lab|PLA Matte":"m-bambu-pla-matte","Bambu Lab|PETG HF":"m-bambu-petg-hf","Bambu Lab|PETG Translucent":"m-bambu-petg-translucent","Geeetech|PLA":"m-geeetech-pla","Geeetech|PLA Silk":"m-geeetech-pla-silk","Geeetech|PLA Silk Dual":"m-geeetech-pla-silk","Geeetech|PLA Matte":"m-geeetech-pla-matte","Geeetech|PLA Wood":"m-geeetech-pla-wood","Geeetech|PETG":"m-geeetech-petg","Geeetech|ABS+":"m-geeetech-abs","Eryone|PLA":"m-eryone-pla","Eryone|PLA+":"m-eryone-pla","Eryone|PETG-CF":"m-eryone-petg-cf","eSun|PETG":"m-esun-petg"};
+const PROCS = (her, mat) => { const m = MP[her + "|" + mat], l = m ? [[m + "-schnell", "Schnell · 0,28 mm"], [m + "-normal", "Normal · 0,20 mm (empfohlen)"], [m + "-hq", "High Quality · 0,12 mm"], [m + "-fuzzy", "Fuzzy Skin · 0,20 mm"]] : [];
+  if (/translucent/i.test(mat) || her === "eSun") l.push(PC.klar, PC.trans); else if (/^PLA/.test(mat) && !/silk|wood/i.test(mat)) l.push(PC.voll); return l; };
+const API = "https://script.google.com/macros/s/AKfycbwlO2GDIcsGIC5QMMH4YSLLIxJF1gSh6_BiFxqHIXCmxQ6FLFrWroBJb5Fh03CUlyaszw/exec";   // URL der Apps-Script-Web-App (…/exec)
+const fmt = n => n == null || n === "" ? "–" : Math.round(Number(n)).toLocaleString("de-DE");
+const num = v => { if (v === "" || v == null) return null; const n = Number(String(v).replace(",", ".")); return isFinite(n) ? n : null; };
+async function api(params){
+  const u = new URL(API); for (const k in params) u.searchParams.set(k, params[k]);
+  const r = await fetch(u, {redirect: "follow"}); const j = await r.json();
+  if (!j.ok) throw Object.assign(new Error(j.error || "Fehler"), {pin: j.pin});
+  return j;
+}
+
+const $ = s => document.querySelector(s);
+let all = [], sel = null, matF = "", loadedAt = null;
+const state = {q: "", st: "aktiv", her: ""};
+const pctOf = x => { const n = num(x.netto), r = num(x.rest); return n ? Math.max(0, Math.min(1, (r || 0) / n)) : null; };
+function toast(t, err){ const d = document.createElement("div"); d.className = "toast" + (err ? " err" : ""); d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), err ? 5000 : 2600); }
+async function load(quiet){
+  if (!quiet) $("#reload").style.opacity = .4;
+  try { const j = await api({}); all = j.spools; loadedAt = Date.now(); localStorage.setItem("fl-app-cache", JSON.stringify({all, at: loadedAt})); render(); }
+  catch (e) { const c = JSON.parse(localStorage.getItem("fl-app-cache") || "null"); if (c && !all.length) { all = c.all; loadedAt = c.at; render(); } toast("Keine Verbindung zur Tabelle" + (loadedAt ? " – zeige Stand von " + new Date(loadedAt).toLocaleString("de-DE", {dateStyle: "short", timeStyle: "short"}) : ""), true); }
+  $("#reload").style.opacity = 1;
+}
+function filtered(){
+  const q = state.q.toLowerCase();
+  return all.filter(x => {
+    const p = pctOf(x);
+    if (state.st === "aktiv" && x.status === "Leer") return false;
+    if (state.st === "Leer" && x.status !== "Leer") return false;
+    if (state.st === "Neu" && x.status !== "Neu") return false;
+    if (state.st === "low" && !(x.status !== "Leer" && p != null && p < .2)) return false;
+    if (state.her && x.her !== state.her) return false;
+    if (matF && x.mat !== matF) return false;
+    return !q || [x.id, x.her, x.mat, x.farbe, x.ort, x.notiz].join(" ").toLowerCase().includes(q);
+  }).sort((a, b) => String(a.mat).localeCompare(b.mat, "de") || String(a.her).localeCompare(b.her, "de") || String(a.id).localeCompare(b.id, "de", {numeric: true}));
+}
+function render(){
+  const act = all.filter(x => x.status !== "Leer"), kg = act.reduce((a, x) => a + (num(x.rest) || 0), 0) / 1000, low = act.filter(x => (pctOf(x) ?? 1) < .2).length;
+  $("#stats").innerHTML = `<button class="stat ${state.st === "aktiv" ? "on" : ""}" data-st="aktiv" title="Alle Spulen im Einsatz zeigen"><b>${act.length}</b><span>Spulen</span></button><div class="stat"><b>${kg.toLocaleString("de-DE", {maximumFractionDigits: 1})} kg</b><span>übrig</span></div><button class="stat ${low ? "alert" : ""} ${state.st === "low" ? "on" : ""}" data-st="low" title="Fast leere Spulen zeigen"><b>${low}</b><span>fast leer</span></button><div class="stat"><b>${loadedAt ? new Date(loadedAt).toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"}) : "–"}</b><span>Stand</span></div>`;
+  const hers = [...new Set(all.map(x => x.her))].sort(); const hs = $("#her"); if (hs.options.length !== hers.length + 1) hs.innerHTML = `<option value="">Alle Hersteller</option>` + hers.map(h => `<option>${esc(h)}</option>`).join(""); hs.value = state.her;
+  const mats = [...new Set(all.filter(x => !state.her || x.her === state.her).map(x => x.mat))].sort((a, b) => a.localeCompare(b, "de"));
+  if (matF && !mats.includes(matF)) matF = "";
+  $("#chips").innerHTML = `<button class="chip" data-m="" aria-pressed="${!matF}">Alle</button>` + mats.map(m => `<button class="chip" data-m="${esc(m)}" aria-pressed="${matF === m}">${esc(m)}</button>`).join("");
+  const list = filtered(), groups = [...new Set(list.map(x => x.mat))];
+  $("#list").innerHTML = groups.map(g => { const r = list.filter(x => x.mat === g); return `<div class="grp">${esc(g)}<span>${r.length} · ${(r.reduce((a, x) => a + (num(x.rest) || 0), 0) / 1000).toLocaleString("de-DE", {maximumFractionDigits: 1})} kg</span></div>` + r.map(x => { const p = pctOf(x); return `<button class="item ${p != null && p < .2 && x.status !== "Leer" ? "low" : ""} ${x.status === "Leer" ? "empty" : ""}" data-id="${esc(x.id)}" aria-current="${sel === x.id}"><span class="dot" style="background:${hexOk(x.hex)}"></span><span><div class="t">${esc(x.farbe)}</div><div class="s">${esc(x.her)} · ${esc(x.id)}${x.ort ? " · " + esc(x.ort) : ""}</div><div class="mini"><i style="width:${p == null ? 0 : Math.round(p * 100)}%"></i></div></span><span class="r">${fmt(x.rest)} g<small>${p == null ? "" : Math.round(p * 100) + " %"}</small></span></button>`; }).join(""); }).join("") || `<p class="ph" style="padding:30px">Nichts gefunden.</p>`;
+  if (sel) { const x = all.find(y => y.id === sel); if (x) renderDetail(x); }
+}
+function profs(x){
+  const fl = PROF[x.her + "|" + x.mat] || [], pr = PROCS(x.her, x.mat); if (!fl.length && !pr.length) return "";
+  const row = ([f, t]) => `<a href="../profile/${f}.json" download="${f}.json"><span>${esc(t)}</span><b>Laden</b></a>`;
+  return `<div class="card pl"><h3>Profile für Bambu Studio</h3>${fl.length ? `<p style="margin:0 0 4px">Filament</p>${fl.map(row).join("")}` : ""}${pr.length ? `<p style="margin:14px 0 4px">Prozess</p>${pr.map(row).join("")}` : ""}<p>In Bambu Studio: Datei → Importieren → Konfigurationen importieren. <a href="../profile/alle-profile.zip" style="display:inline;border:0;padding:0;color:inherit;text-decoration:underline">Alle als ZIP</a></p></div>`;
+}
+let mode = "w";
+function renderDetail(x, focus){
+  const d = $("#detail"), c = hexOk(x.hex), p = pctOf(x), leer = num(x.leer), rest = num(x.rest);
+  d.innerHTML = `<button class="btn back" id="back">‹ Zurück</button>
+  <div class="dwrap"><div class="hero" style="background:${c}2e">${spoolSvg(Object.assign({}, x, {netto: num(x.netto), rest}))}</div>
+  <div>
+   <p class="idl">${esc(x.id)} · ${esc(x.status || "ohne Status")}${x.ort ? " · " + esc(x.ort) : ""}</p>
+   <h2 class="title">${esc(x.mat)} ${esc(x.farbe)}</h2>
+   <p class="meta">${esc(x.her)}${x.dm ? " · ⌀ " + esc(String(x.dm).replace(".", ",")) + " mm" : ""}</p>
+   <div class="temps"><div class="temp"><b>${esc(x.duese)} °C</b><span>Düse</span></div><div class="temp"><b>${esc(x.bett)} °C</b><span>Druckbett</span></div></div>
+   <div class="rest"><b>${fmt(rest)} g übrig</b><span>${p == null ? "" : Math.round(p * 100) + " % von " + fmt(x.netto) + " g"}</span><div class="bar ${p != null && p < .2 ? "low" : ""}"><i style="width:${p == null ? 0 : Math.round(p * 100)}%"></i></div></div>
+   <form class="card" id="wf"><h3>Restmenge aktualisieren</h3>
+    <div class="seg"><button type="button" data-mode="w">Wiegen</button><button type="button" data-mode="v">Verbrauch</button><button type="button" data-mode="r">Rest direkt</button></div>
+    <div class="big"><input id="g" type="number" inputmode="decimal" min="0" step="1"><button class="btn pri" id="save">Speichern</button></div>
+    <div class="quick" id="quick"></div>
+    <p class="calc" id="calc"></p>
+    <div class="acts">${x.status !== "Leer" ? `<button type="button" class="btn" id="empty">Spule ist leer</button>` : `<button type="button" class="btn" id="reakt">Wieder aktiv</button>`}<button type="button" class="btn" id="lw">Leergewicht: ${leer == null ? "fehlt" : fmt(leer) + " g"}</button></div>
+   </form>
+   <div class="card"><h3>Details</h3><dl><dt>Hersteller</dt><dd>${esc(x.her)}</dd><dt>Material</dt><dd>${esc(x.mat)}</dd><dt>Nettogewicht</dt><dd>${fmt(x.netto)} g</dd><dt>Leerspule</dt><dd>${leer == null ? "–" : fmt(leer) + " g"}</dd><dt>Lagerort</dt><dd>${esc(x.ort) || "–"}</dd><dt>Notizen</dt><dd>${esc(x.notiz) || "–"}</dd></dl></div>
+   ${SHOP[x.her + "|" + x.mat] ? `<div class="acts"><a class="btn" href="${SHOP[x.her + "|" + x.mat]}" target="_blank" rel="noopener">Produktseite bei ${esc(x.her)} ↗</a></div>` : ""}
+   ${profs(x)}
+  </div></div>`;
+  d.classList.add("open");
+  $("#back").onclick = () => { d.classList.remove("open"); };
+  const g = $("#g"), calc = $("#calc");
+  const setMode = mm => { mode = mm; for (const b of d.querySelectorAll("[data-mode]")) b.setAttribute("aria-pressed", b.dataset.mode === mode);
+    g.placeholder = mode === "w" ? (leer != null && rest != null ? "z. B. " + fmt(rest + leer) : "Gewicht mit Spule") : mode === "v" ? "Verbrauch in g" : fmt(rest);
+    $("#quick").innerHTML = mode === "v" ? [5, 10, 25, 50, 100].map(n => `<button type="button" class="chip" data-q="${n}">−${n} g</button>`).join("") : "";
+    for (const b of d.querySelectorAll("[data-q]")) b.onclick = () => { g.value = b.dataset.q; upd(); };
+    upd(); };
+  const result = () => { const v = num(g.value); if (v == null) return null; if (mode === "w") return leer == null ? null : Math.max(0, Math.round(v - leer)); if (mode === "v") return rest == null ? null : Math.max(0, Math.round(rest - v)); return Math.max(0, Math.round(v)); };
+  const upd = () => { const r = result(); if (mode === "w" && leer == null) calc.textContent = "Bitte zuerst das Leergewicht hinterlegen."; else if (r == null) calc.textContent = mode === "w" ? `Leerspule ${fmt(leer)} g wird abgezogen.` : ""; else calc.innerHTML = `<b>Neu: ${fmt(r)} g Filament</b>${rest != null && rest - r > 0 ? ` · ${fmt(rest - r)} g verbraucht` : ""}`; $("#save").disabled = r == null; };
+  for (const b of d.querySelectorAll("[data-mode]")) b.onclick = () => { setMode(b.dataset.mode); g.focus(); };
+  g.oninput = upd; setMode(mode); if (focus) g.focus();
+  $("#wf").onsubmit = e => { e.preventDefault(); const r = result(); if (r != null) save(x, {rest: r}, `Gespeichert: ${fmt(r)} g übrig`); };
+  const em = $("#empty"); if (em) em.onclick = () => save(x, {status: "Leer"}, "Als leer markiert");
+  const re = $("#reakt"); if (re) re.onclick = () => save(x, {status: "Angebrochen"}, "Wieder aktiv");
+  $("#lw").onclick = () => { const v = prompt("Gewicht der leeren Spule in g:", leer ?? ""); const n = num(v); if (n != null) save(x, {leer: Math.round(n)}, `Leergewicht ${fmt(n)} g gespeichert`); };
+}
+function askPin(){ return new Promise(res => { const dl = $("#pinDlg"); $("#pinIn").value = ""; dl.showModal(); dl.onclose = () => res(dl.returnValue === "ok" ? $("#pinIn").value.trim() : null); }); }
+async function save(x, params, ok){
+  let pin = localStorage.getItem("fl-pin"); if (!pin) { pin = await askPin(); if (!pin) return; }
+  for (const b of $("#detail").querySelectorAll("button")) b.disabled = true;
+  try {
+    const j = await api(Object.assign({a: "set", i: x.id, pin}, params));
+    localStorage.setItem("fl-pin", pin);
+    const i = all.findIndex(y => y.id === x.id); if (i >= 0) all[i] = j.spool;
+    $("#g") && ($("#g").value = ""); render(); toast(ok);
+  } catch (e) {
+    if (e.pin) { localStorage.removeItem("fl-pin"); toast("PIN falsch", true); } else toast(e.message === "Failed to fetch" ? "Keine Verbindung zur Tabelle" : e.message, true);
+    renderDetail(x);
+  }
+}
+$("#q").oninput = e => { state.q = e.target.value; render(); };
+$("#st").onchange = e => { state.st = e.target.value; render(); };
+$("#stats").onclick = e => { const b = e.target.closest("[data-st]"); if (!b) return; state.st = (b.dataset.st === "low" && state.st === "low") ? "aktiv" : b.dataset.st; $("#st").value = state.st; render(); };
+$("#her").onchange = e => { state.her = e.target.value; render(); };
+$("#chips").onclick = e => { const b = e.target.closest("[data-m]"); if (b) { matF = b.dataset.m; render(); } };
+$("#list").onclick = e => { const b = e.target.closest("[data-id]"); if (!b) return; sel = b.dataset.id; history.replaceState(null, "", "#" + encodeURIComponent(sel)); render(); const x = all.find(y => y.id === sel); if (x) renderDetail(x); };
+$("#reload").onclick = () => load();
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - (loadedAt || 0) > 60000) load(true); });
+const c = JSON.parse(localStorage.getItem("fl-app-cache") || "null"); if (c) { all = c.all; loadedAt = c.at; }
+if (location.hash) sel = decodeURIComponent(location.hash.slice(1));
+render(); load();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+}
+</script></body></html>
