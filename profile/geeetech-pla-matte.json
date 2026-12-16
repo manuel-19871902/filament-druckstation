@@ -374,11 +374,11 @@
         "0"
     ],
     "nozzle_temperature": [
-        "225",
+        "210",
         "220"
     ],
     "nozzle_temperature_initial_layer": [
-        "225",
+        "215",
         "220"
     ],
     "nozzle_temperature_range_high": [
