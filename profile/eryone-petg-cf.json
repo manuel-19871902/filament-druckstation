@@ -72,10 +72,10 @@
         "0"
     ],
     "eng_plate_temp": [
-        "90"
+        "75"
     ],
     "eng_plate_temp_initial_layer": [
-        "90"
+        "80"
     ],
     "fan_cooling_layer_time": [
         "30"
@@ -199,7 +199,7 @@
     "filament_minimal_purge_on_wipe_tower": [
         "15"
     ],
-    "filament_notes": "",
+    "filament_notes": "Eryone PETG-CF Blue B0122007 (TDS: Düse 230–250 °C, Bett 75–80 °C, 30–80 mm/s, trocknen 80 °C / 12 h, Dichte 1,25, ca. 15 % CF). Gehärtete Düse.",
     "filament_overhang_1_4_speed": [
         "0",
         "0"
@@ -379,7 +379,7 @@
         "0.075"
     ],
     "hot_plate_temp": [
-        "80"
+        "75"
     ],
     "hot_plate_temp_initial_layer": [
         "80"
@@ -400,11 +400,11 @@
         "0"
     ],
     "nozzle_temperature": [
-        "230",
+        "240",
         "255"
     ],
     "nozzle_temperature_initial_layer": [
-        "235",
+        "245",
         "255"
     ],
     "nozzle_temperature_range_high": [
@@ -462,7 +462,7 @@
         "70"
     ],
     "textured_plate_temp": [
-        "80"
+        "75"
     ],
     "textured_plate_temp_initial_layer": [
         "80"
