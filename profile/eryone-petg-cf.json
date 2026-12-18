@@ -166,7 +166,7 @@
         "Direct Drive High Flow"
     ],
     "filament_flow_ratio": [
-        "0.95",
+        "0.9676",
         "0.95"
     ],
     "filament_flush_temp": [
